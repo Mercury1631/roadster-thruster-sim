@@ -4,6 +4,8 @@ A browser-based rigid-body simulator of a roadster fitted with twelve cold-gas t
 
 **Play it in your browser:** https://mercury1631.github.io/roadster-thruster-sim/
 
+<img width="501" height="409" alt="Screenshot 2026-12-21 at 19 43 50" src="https://github.com/user-attachments/assets/86421260-f166-424c-ae2c-fa293f252e9e" />
+
 ## Features
 
 - Rigid-body physics for the car, with thrust, tyre contact and a cold-gas tank model (pressure and gas reserve)
