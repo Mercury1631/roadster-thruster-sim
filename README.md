@@ -1,10 +1,12 @@
 # Roadster Thruster Sim
 
+<img width="883" height="391" alt="Screenshot 2026-12-22 at 15 37 24" src="https://github.com/user-attachments/assets/64db6c85-122d-4601-8173-73b7ba977d34" />
+
 A browser-based rigid-body simulator of a roadster fitted with twelve cold-gas thrusters: four at the rear, four lift jets underneath and four on the sides. Keyframe each thruster's power on a timeline, or take the car for a drive, and watch it respond.
 
 **Play it in your browser:** https://mercury1631.github.io/roadster-thruster-sim/
 
-<img width="694" height="438" alt="Screenshot 2026-12-22 at 03 21 10" src="https://github.com/user-attachments/assets/9b979b06-e2d7-4188-baae-20a9929df8e8" />
+<img width="782" height="504" alt="Screenshot 2026-12-22 at 15 36 53" src="https://github.com/user-attachments/assets/3bb514c6-2957-4cae-97d6-778fe29ebf04" />
 
 ## Features
 
