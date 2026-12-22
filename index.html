@@ -2240,7 +2240,7 @@ const bank=mesh(gasScene,new T.PlaneGeometry(2,2),bankMat);bank.frustumCulled=fa
 const gasBuf=new T.WebGLRenderTarget(1,1,{type:hdr,depthBuffer:false}),gasClean=gasBuf.clone(),gasMirror=gasBuf.clone()
 const tauRT=new T.WebGLRenderTarget(512,512,{type:hdr,depthBuffer:false}),tauCam=new T.OrthographicCamera(-1,1,1,-1,.1,120)
 gasU.tauOn.value=+gasHdr
-const solidPass=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1)}),depthOnly=new T.MeshBasicMaterial({colorWrite:false})
+const solidPass=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1)}),depthOnly=new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide})
 // Laying it over: each pixel blends the nearest gas samples, leaning on those whose solid surface lies at its own depth,
 // so the gas does not bleed across the edges of the car. The same pass darkens whatever the gas shades from the sun.
 // The rays start at staggered depths in a pattern whose every 3 x 3 block covers the step evenly, so averaging that block
