@@ -19,7 +19,7 @@ A browser-based rigid-body simulator of a roadster fitted with twelve cold-gas t
 - Hold to test and Solo, for checking a single thruster
 - Three settings: Grid studio, Night runway and Inversion ramp
 - Telemetry for speed, altitude, acceleration, forces, moments and tyre loads
-- Ray-marched volumetric plumes with physics-based Mach diamonds, a wall jet where the plume meets the ground, flow speed that scales with thrust, and a gradual RCS-style fade at cutoff. Plumes splash on obstacles, or can be switched to simple lines that show thrust
+- Cold-gas plumes from a live 3D fluid simulation on the graphics chip, with physics-based Mach diamonds, clouds that build up on the floor and flow around obstacles, shadows and reflections, speed that scales with thrust, and a gradual RCS-style fade at cutoff. Slower computers fall back to a simpler plume, or switch to simple lines that show thrust
 
 ## Running it locally
 
