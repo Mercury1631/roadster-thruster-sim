@@ -9,12 +9,17 @@ A browser-based rigid-body simulator of a roadster fitted with twelve cold-gas t
 ## Features
 
 - Rigid-body physics for the car, with thrust, tyre contact and a cold-gas tank model (pressure and gas reserve)
-- Timeline editor with per-thruster keyframes and starter sequences: Launch, Hover, Roll, Inversion ramp and Jet check
+- Detailed roadster model with a full cabin, opening doors and a folding rear wing
+- Timeline editor with per-thruster keyframes or clip-style bars, in frames or seconds, and starter sequences: Launch, Hover, Roll, Inversion ramp and Jet check
+- Select and edit several thrusters at once
+- Save your own sequences in the browser
 - Drive mode, with an optional hover
+- Obstacles to jump over: crate, barrier, wall, barrel and bus
+- Adjustable tank pressure and capacity, with a reset to default
 - Hold to test and Solo, for checking a single thruster
 - Three settings: Grid studio, Night runway and Inversion ramp
 - Telemetry for speed, altitude, acceleration, forces, moments and tyre loads
-- Ray-marched volumetric plumes with physics-based Mach diamonds, a wall jet where the plume meets the ground, flow speed that scales with thrust, and a gradual RCS-style fade at cutoff
+- Ray-marched volumetric plumes with physics-based Mach diamonds, a wall jet where the plume meets the ground, flow speed that scales with thrust, and a gradual RCS-style fade at cutoff. Plumes splash on obstacles, or can be switched to simple lines that show thrust
 
 ## Running it locally
 
