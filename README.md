@@ -4,7 +4,7 @@ A browser-based rigid-body simulator of a roadster fitted with twelve cold-gas t
 
 **Play it in your browser:** https://mercury1631.github.io/roadster-thruster-sim/
 
-<img width="501" height="409" alt="Screenshot 2026-12-21 at 19 43 50" src="https://github.com/user-attachments/assets/86421260-f166-424c-ae2c-fa293f252e9e" />
+<img width="694" height="438" alt="Screenshot 2026-12-22 at 03 21 10" src="https://github.com/user-attachments/assets/9b979b06-e2d7-4188-baae-20a9929df8e8" />
 
 ## Features
 
