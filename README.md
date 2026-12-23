@@ -14,6 +14,7 @@ A browser-based rigid-body simulator of a roadster fitted with twelve cold-gas t
 - Detailed roadster model with a full cabin, opening doors and a folding rear wing
 - Timeline editor with per-thruster keyframes or clip-style bars, in frames or seconds, and starter sequences: Launch, Hover, Roll, Inversion ramp and Jet check
 - Select and edit several thrusters at once
+- Cameras you can place in the scene, with Blender-style controls: move and rotate handles, G and R shortcuts, keyframes, focal length, lens shift and depth of field. A camera can track the car automatically, stay in place, or ride along with it
 - Save your own sequences in the browser
 - Drive mode, with an optional hover
 - Obstacles to jump over: crate, barrier, wall, barrel and bus

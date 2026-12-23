@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Roadster • SpaceX Package — Rigid Body Simulator</title>
 <style>
-:root{color-scheme:dark;--blue:#467fb9;--line:#161719;--bg:#303134;--control:#494a4d;--dim:#b1b3b8;--muted:#95989e;--gold:#ffb641;--row:clamp(17px,2.15vh,23px);--timeline:calc(12 * var(--row) + 66px);--side:clamp(247px,20vw,305px);--labels:222px}
+:root{color-scheme:dark;--blue:#467fb9;--line:#161719;--bg:#303134;--control:#494a4d;--dim:#b1b3b8;--muted:#95989e;--gold:#ffb641;--row:clamp(17px,2.15vh,23px);--rows:12;--timeline:calc(var(--rows) * var(--row) + 66px);--side:clamp(247px,20vw,305px);--labels:222px}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#212225;color:#e5e5e6;overflow:hidden;font:13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;user-select:none;-webkit-user-select:none}
 body{display:grid;grid-template-rows:37px minmax(0,1fr) var(--timeline) 23px;gap:2px;background:#1a1b1d}
 button,select,input{font:inherit;border:0;color:inherit;outline-offset:1px;outline-color:#97c5ff;border-radius:4px}
@@ -55,9 +55,9 @@ aside{display:flex;flex-direction:column;min-height:0;gap:3px}
 .object .node{flex:1;justify-content:start;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .object .node:hover{background:none}
 .legend{color:var(--gold)}.orange{color:#ffa457}.lightblue{color:#88bdfb}.pale{color:var(--dim)}
-#properties{padding:10px 11px;display:grid;gap:10px;font-size:12px}
+#properties,#camProps{padding:10px 11px;display:grid;gap:10px;font-size:12px}
 #properties b{font-size:13px;font-weight:500}
-#properties .line{gap:6px;min-height:24px}
+#properties .line,#camProps .line{gap:6px;min-height:24px}
 .line>label{min-width:67px;color:#c5c7cb}
 .line>select{flex:1;min-width:0}
 input[type=number]{padding:3px 5px;text-align:center;width:52px;height:23px;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
@@ -82,7 +82,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;b
 .barLine{display:none!important}.bars #properties .barLine{display:flex!important}.manual #properties .barLine{display:none!important}
 .barLine input{width:58px}.line>label.short{min-width:0;margin-left:5px}
 #tracks{display:grid;grid-template-columns:var(--labels) minmax(0,1fr);min-height:0}
-#channels{display:grid;grid-template-rows:26px repeat(12,1fr);border-right:2px solid #1b1c1f;background:#343538;min-height:0}
+#channels{display:grid;grid-template-rows:26px repeat(var(--rows),1fr);border-right:2px solid #1b1c1f;background:#343538;min-height:0}
 #channelsTitle{font-size:11px;display:flex;align-items:center;gap:6px;padding:1px 8px;color:#cbccd1;background:#2a2b2e;white-space:nowrap}
 .track{font-size:12px;padding:0 5px 0 10px;gap:6px;border-top:1px solid #20212466;position:relative;min-height:0;cursor:pointer;white-space:nowrap}
 .track:nth-child(odd){background:#393a3d}.track:before{content:'';position:absolute;left:0;width:3px;height:100%;background:var(--track)}
@@ -99,7 +99,7 @@ dialog{border:1px solid #191a1b;border-radius:8px;width:min(435px,94vw);backgrou
 dialog::backdrop{background:#1116}dialog h2{margin:0 0 15px;font-size:18px}dialog p{color:#d1d3d9}dialog button{float:right}
 [hidden]{display:none!important}
 #showSide{display:none}
-@media(max-height:820px){#properties{gap:7px;padding:8px 10px}#outliner{flex:1 1 44%}#inspect{flex:1 1 56%}.object{height:22px}}
+@media(max-height:820px){#properties,#camProps{gap:7px;padding:8px 10px}#outliner{flex:1 1 44%}#inspect{flex:1 1 56%}.object{height:22px}}
 @media(max-height:735px){#properties{gap:6px}#outliner{flex:1 1 38%}#inspect{flex:1 1 62%}.detail{display:none}:root{--row:16px}footer{font-size:10px}}
 @media(max-width:1100px){:root{--side:242px;--labels:201px}#project{margin:0 6px}#project span,.secondary{display:none}.tabs button{padding:6px 10px 7px}.track{gap:4px}#readout{font-size:11px}}
 @media(max-width:899px){
@@ -182,6 +182,29 @@ body.full{grid-template-rows:37px 1fr 0px 0px}body.full main{grid-template-colum
 
 @media(min-width:711px) and (max-width:1130px){body.manual #courseStatus:not([hidden]){bottom:118px}}
 @media(max-width:710px){#gasPanel{z-index:4}}
+.popup hr{border:0;border-top:1px solid #ffffff1c;margin:4px 6px}.popup button:disabled:hover{background:none}
+body.camOn #outliner{flex:1 1 27%}body.camOn #inspect{flex:1 1 73%}
+#workspace{container:work/inline-size}@container work (max-width:945px){#viewbar button:not(.ic) svg{display:none}}@container work (max-width:790px){#viewbar button{padding:3px 5px}#viewbar select{max-width:104px}#viewbar .divider{margin:0 2px}#viewbar>.flex{display:none}}
+#camProps{grid-template-columns:minmax(0,1fr)}#camProps .line>label{min-width:78px;white-space:nowrap}#camProps .line>.pale{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#camProps .actions button{min-width:0;padding:3px 4px}#camProps .cut{border-top:1px solid #ffffff16;margin:1px -11px;height:0}
+#camName{flex:1;min-width:0;background:#1e2022;padding:3px 7px;height:24px;font-weight:500}
+.xyz{display:grid;grid-template-columns:78px repeat(3,minmax(0,1fr));gap:3px;align-items:center}.xyz.two{grid-template-columns:78px repeat(2,minmax(0,1fr))}
+.xyz>span{color:#c5c7cb}.num{position:relative;display:flex}.num i{position:absolute;left:0;top:0;bottom:0;width:17px;display:flex;align-items:center;justify-content:center;font:bold 10px Arial;cursor:ew-resize;touch-action:none;color:#c5c7cb}
+.num input[type=number]{width:100%;padding:3px 5px 3px 15px;text-align:right;font-size:11.5px}.num input:disabled{opacity:.55}
+.num .x{color:#ff7d8c}.num .y{color:#a6df4e}.num .z{color:#7db8ff}
+.sw{width:32px;min-height:18px;height:18px;padding:0;border-radius:9px;background:#1e2022!important;position:relative;flex-shrink:0;justify-content:start}
+.sw:after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#a4a8ae;transition:left .12s}.sw[aria-checked=true]{background:#467db8!important}.sw[aria-checked=true]:after{left:16px;background:#fff}
+#camProps .key{color:#ffc068}#camLens2{display:grid;gap:inherit}
+#tools hr{width:100%;border:0;border-top:1px solid #ffffff20;margin:2px 0}
+#camFrame{position:absolute;pointer-events:none;box-shadow:0 0 0 1px #0c0e11,0 0 0 9999px rgb(18 20 24/var(--dim,.5));outline:1px dashed #d9dee4;outline-offset:0}
+#camFrame.sel{outline-color:#ffa53a}#camFrame.fill{box-shadow:none;outline:0}
+#stage.inCam #readout{color:#fff;text-shadow:0 1px 3px #000,0 0 6px #0008}#camLabel{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;text-shadow:0 1px 3px #000c;white-space:nowrap}#camFrame.fill #camLabel{display:none}
+#camFrame.thirds:before,#camFrame.thirds:after{content:'';position:absolute;inset:0;border:solid #ffffff66;border-width:0 1px;left:33.333%;right:33.333%}#camFrame.thirds:after{border-width:1px 0;inset:33.333% 0}
+#xfInfo{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#1b2026f0;border:1px solid #ffffff23;border-radius:5px;color:#fff;padding:6px 12px;font-size:12px;white-space:pre;font-variant-numeric:tabular-nums;display:grid;gap:3px;text-align:center;pointer-events:none;z-index:4}
+#xfInfo small{color:#adb8c4;font-size:10.5px}
+.track.cam{border-top:1px solid #0e0f11}
+@media(max-width:1250px){#camProps .line>label{min-width:69px}.xyz{grid-template-columns:64px repeat(3,minmax(0,1fr))}.xyz.two{grid-template-columns:69px repeat(2,minmax(0,1fr))}.num input[type=number]{font-size:11px;padding:3px 3px 3px 13px}.num i{width:14px}}
+@media(max-width:640px){#xfInfo{top:44px;font-size:11px;padding:5px 9px}}
+@media(max-height:580px){#tools hr{display:none}}
 </style></head><body>
 <header>
 <svg id=brand viewBox="0 0 28 28" stroke-width="2.4"><path d="m14 2 11 6v12l-11 6-11-6V8Z M3 8l11 6 11-6M14 14v12M8.5 5l11 6v6" stroke-width="2.4"/></svg>
@@ -207,13 +230,16 @@ body.full{grid-template-rows:37px 1fr 0px 0px}body.full main{grid-template-colum
 <button id=vectors title="Show thrust force vectors (V)" data-i=rocket>Vectors</button>
 <button id=hover title="Hover in Drive mode (H)" data-i=lift>Hover</button>
 <button id=objBtn title="Obstacles to jump over" data-i=hurdle>Obstacles</button>
+<button id=camBtn title="Place a camera in the scene (Shift A)" data-i=camera>Camera</button>
 <div class=spacer></div>
 <button id=reset data-i=reset title="Reset car and rewind (R)"><span class=phone>Reset</span></button>
 <button id=expand class=ic data-i=expand title="Maximise viewport (Tab)"></button>
 <button id=showSide class=ic data-i=controls title="Thruster properties"></button>
 </div>
 <div id=stage>
-<div id=tools><button class=on data-tool=orbit data-i=orbit title="Orbit view"></button><button data-tool=pan data-i=pan title="Pan view (Shift + drag)"></button><button data-tool=zoom data-i=zoom title="Zoom (scroll)"></button><button data-i=focus id=focus title="Frame car (F)"></button></div>
+<div id=camFrame hidden><span id=camLabel></span></div>
+<div id=xfInfo hidden><span></span><small></small></div>
+<div id=tools><button class=on data-tool=orbit data-i=orbit title="Orbit view"></button><button data-tool=pan data-i=pan title="Pan view (Shift + drag)"></button><button data-tool=zoom data-i=zoom title="Zoom (scroll)"></button><button data-i=focus id=focus title="Frame car (F)"></button><button id=camToggle data-i=camera title="Look through the camera (L or Numpad 0)" hidden></button><button id=camLockTool data-i=lock hidden></button><button id=camMove data-i=move title="Move the camera (G)" hidden></button><button id=camTurn data-i=turn title="Rotate the camera (R)" hidden></button></div>
 <div id=readout><div id=pov>User Perspective</div><div id=selection>Roadster</div></div>
 <svg viewBox="-48 -48 96 96" id=gizmo></svg>
 <div id=plumeKey hidden title="Line colour and length follow each jet's thrust"><span>0%</span><i></i><span>100%</span></div>
@@ -271,7 +297,7 @@ body.full{grid-template-rows:37px 1fr 0px 0px}body.full main{grid-template-colum
 <div id=tree></div>
 </section>
 <section class=panel id=inspect>
-<div class=insTitle><span data-i=controls></span>Thruster Properties<div class=spacer></div><span id=chID class=pale></span></div>
+<div class=insTitle><span data-i=controls></span><span id=insName>Thruster Properties</span><div class=spacer></div><span id=chID class=pale></span></div>
 <div id=properties>
 <div class=line><span data-i=rocket class=orange id=chIcon></span><b id=chName></b><div class=spacer></div><button class=ic id=enabled title="Enable or mute thruster"></button></div>
 <div id=chList hidden></div>
@@ -281,6 +307,30 @@ body.full{grid-template-rows:37px 1fr 0px 0px}body.full main{grid-template-colum
 <div class="actions keyActions"><button id=insert class=primary data-i=key title="Insert or update a keyframe (I)"><span>Set key</span></button><button id=remove class=btn data-i=trash title="Remove key at playhead (Delete)"><span>Delete</span></button></div>
 <div class=actions><button id=test class=btn data-i=rocket title="Hold for a full-power preview of this thruster">Hold to test</button><button id=solo class=btn data-i=solo title="Isolate this thruster">Solo</button></div>
 <div id=keyHint>Hold J or Fire for the selected nozzle. Use 1–4 for rear, 5–8 for lift and 9 0 − = for side jets.</div><div class="line detail pale"><span id=keyCount></span><span class=spacer></span><span id=meter><div></div></span><span id=outValue></span></div>
+</div>
+<div id=camProps hidden>
+<div class=line><span data-i=camera class=orange></span><input type=text id=camName maxlength=24 aria-label="Camera name" autocomplete=off spellcheck=false><button class=ic id=camEye title="Show or hide this camera in the view"></button></div>
+<div class=actions><button id=camThrough class=btn data-i=camera title="See the scene through this camera (L or Numpad 0)"><span>Look through</span></button><button id=camAlignBtn class=btn title="Move this camera to where you are looking from (Ctrl Alt Numpad 0)">Align to view</button></div>
+<div class=line><label for=camTrack>Track car</label><button role=switch class=sw id=camTrack title="Keep this camera aimed at the car"></button><span class=pale>aims at it by itself</span></div>
+<div class=line><label for=camFollow>Movement</label><select id=camFollow title="Whether the camera travels with the car"><option value=0>Stays in place</option><option value=1>Moves with the car</option><option value=2>Moves and turns with it</option></select></div>
+<div class=actions><button id=camKeyBtn class=primary data-i=key title="Key this camera at the playhead: place, rotation and lens (I)"><span>Set key</span></button><button id=camUnkey class=btn data-i=trash title="Remove this camera's key at the playhead (Alt I)"><span>Delete</span></button></div>
+<div class=cut></div>
+<div class=xyz><span id=camLocName>Location</span><label class=num><i class="x" data-scrub=camX>X</i><input type=number id=camX step=.1 aria-label="Location X, right"></label><label class=num><i class="y" data-scrub=camY>Y</i><input type=number id=camY step=.1 aria-label="Location Y, ahead"></label><label class=num><i class="z" data-scrub=camZ>Z</i><input type=number id=camZ step=.1 aria-label="Location Z, up"></label></div>
+<div class=xyz id=camRotRow><span>Rotation °</span><label class=num><i class="x" data-scrub=camRX>X</i><input type=number id=camRX step=1 aria-label="Rotation X"></label><label class=num><i class="y" data-scrub=camRY>Y</i><input type=number id=camRY step=1 aria-label="Rotation Y"></label><label class=num><i class="z" data-scrub=camRZ>Z</i><input type=number id=camRZ step=1 aria-label="Rotation Z"></label></div>
+<div class=line><label for=camMM>Focal length</label><input type=range min=0 max=100 step=.1 id=camLens aria-label="Focal length"><input type=number id=camMM min=6 max=600 step=1 title="Millimetres, on a 36 mm sensor"><span>mm</span></div>
+<div class="xyz two"><span>Angle °</span><label class=num><input type=number id=camAngle min=3.5 max=143 step=1 style="padding-left:5px" title="The same setting as focal length, as an angle"></label></div>
+<div class="xyz two" title="Slides the picture without turning the camera. Handy to put a tracked car off centre."><span>Lens shift</span><label class=num><i class="" data-scrub=camSX>X</i><input type=number id=camSX step=.01 min=-2 max=2 aria-label="Lens shift X"></label><label class=num><i class="" data-scrub=camSY>Y</i><input type=number id=camSY step=.01 min=-2 max=2 aria-label="Lens shift Y"></label></div>
+<div class=line><label for=camDof>Depth of field</label><button role=switch class=sw id=camDof title="Blur what is out of focus, seen through the camera"></button></div>
+<div id=camLens2 hidden><div class="xyz two"><span>F-stop</span><label class=num><input type=number id=camStop min=.5 max=32 step=.1 style="padding-left:5px" title="Smaller blurs more"></label></div>
+<div class="xyz two"><span>Focus m</span><label class=num><input type=number id=camFocus min=0 max=500 step=.1 placeholder="the car" style="padding-left:5px" title="Distance in metres. Leave it empty to keep the car in focus."></label></div></div>
+<div class=cut></div>
+<div class=line><label for=camEase>Between keys</label><select id=camEase><option value=smooth>Smooth</option><option value=linear>Linear</option><option value=hold>Constant</option></select></div>
+<div class=line><label for=camAutoBtn>Auto key</label><button role=switch class=sw id=camAutoBtn title="Once a camera has a key, moving it sets another at the playhead"></button><span class=pale>after the first key</span></div>
+<div class=cut></div>
+<div class=line><label for=camRatio>Frame</label><select id=camRatio title="Shape of the picture, for every camera"><option value=1.7777778>16:9</option><option value=2.39>2.39:1</option><option value=1.3333333>4:3</option><option value=1>1:1</option><option value=.8>4:5</option><option value=.5625>9:16</option><option value=0>Fill the view</option></select></div>
+<div class=line><label for=camDim>Passepartout</label><input type=range min=0 max=100 id=camDim title="How dark it is outside the frame"></div>
+<div class=line><label for=camThirds>Thirds</label><button role=switch class=sw id=camThirds title="Guide lines at the thirds of the frame"></button><div class=spacer></div><button class="btn small" id=camLockBtn data-i=lock>Lock to view</button></div>
+<div class=actions><button id=camDup class=btn title="Duplicate (Shift D)">Duplicate</button><button id=camDel class=btn data-i=trash title="Remove this camera (Delete)">Remove</button></div>
 </div></section>
 </aside>
 </main>
@@ -311,7 +361,7 @@ body.full{grid-template-rows:37px 1fr 0px 0px}body.full main{grid-template-colum
 <div id=toast hidden></div>
 <dialog id=seqDialog><h2>My sequences</h2>
 <form id=seqForm class=seqSave><input id=seqName type=text maxlength=40 placeholder="Name this sequence" aria-label="Sequence name" autocomplete=off spellcheck=false><button class=primary type=submit>Save current</button></form>
-<p class=seqNote>Each saved sequence keeps the timeline, obstacles, tank settings, charge and scene. They are stored in this browser; use File → Save project to keep a copy as a file.</p>
+<p class=seqNote>Each saved sequence keeps the timeline, obstacles, cameras, tank settings, charge and scene. They are stored in this browser; use File → Save project to keep a copy as a file.</p>
 <div id=seqList></div><p id=seqEmpty class=seqNote>Nothing saved yet.</p>
 <button id=seqClose>Close</button></dialog>
 <dialog id=info><h2>Roadster physics</h2>
@@ -326,6 +376,9 @@ body.full{grid-template-rows:37px 1fr 0px 0px}body.full main{grid-template-colum
 <p><b>Scenes</b> &nbsp; The studio grid has 1 m squares with heavier 5 m lines. FX toggles reflections, bloom and grading. Inversion ramp loads a new sequence. Space starts the fan-assisted climb, release and automatic landing. Blue curves show the controller’s lift output. Editing or muting jets can disrupt recovery. In Drive hold W until stopped upside down, then press X to release.</p>
 <p><b>Plume style</b> &nbsp; Realistic plume draws the gas. Simple lines draws one line per firing jet instead, longer and redder the more thrust it makes (blue is a whisper, red is full power). P switches between them.</p>
 <p><b>Obstacles</b> &nbsp; Obstacles adds crates, barriers, walls, barrels and a bus 10 m ahead of the car. They are solid, so the car has to jump them with the lift jets, and one flashes red when the body hits it. Jets that reach one splash on the face they hit, roll over its top and spill off the edges, and a wall stops the gas instead of letting it through; simple lines end on the face with a ring. Drag one in the view to move it or set its position and size in the panel. Obstacles are saved with the project.</p>
+<p><b>Cameras</b> &nbsp; Camera (or Shift A) places a camera in the scene, up to 12 of them. They work like Blender’s. Click one to select it, then drag its arrows, or press G to move and R to rotate: X, Y or Z holds an axis, a typed number sets the amount, click or Enter keeps it and Esc cancels. L or Numpad 0 looks through it and back. In the camera view, scroll to size the frame, and turn on Lock camera to view to steer the camera itself by dragging, panning and scrolling. The panel sets location, rotation, focal length, lens shift, depth of field and the frame.</p>
+<p><b>Tracking the car</b> &nbsp; Track car keeps a camera aimed at the car wherever it goes, in Animation and in Drive. Movement sets whether the camera stays in place, moves with the car, or moves and turns with it like a chase camera. Lens shift puts a tracked car off centre.</p>
+<p><b>Camera keys</b> &nbsp; Set key (I) records the selected camera’s place, rotation and lens at the playhead. After the first key, moving the camera sets a key wherever the playhead is, unless Auto key is off. The keys sit on the camera’s row under the tracks: drag to retime, right-click to delete. Cameras are saved with the project. In Drive, G and R keep their driving jobs, so use the handles.</p>
 <p><b>Tanks</b> &nbsp; Click the pressure readout to set the full pressure, total capacity and starting charge. Reset to default restores 2 × 300 L at 380 bar, full. By default two 300 L vessels share a 55 bar regulator. Pressure varies with air mass and temperature. Expansion cools the air and heat from the walls allows partial pressure recovery. Pressure readings are absolute. Gas reserve measures usable mass.</p>
 <p><b>Model assumptions</b> &nbsp; 1,600 kg dry plus 250 kg of compressed air at about 380 bar and 20 °C with the standard tanks. Thrust, regulator, thermal response, suction and ramp geometry are estimates. Jet forces, tyre grip, suspension, drag and gravity drive the car. Structural damage is excluded.</p>
 <p><b>View and files</b> &nbsp; Drag to orbit, Shift-drag to pan, scroll to zoom. F frames the car and Tab maximises the view. Save project downloads the timeline as JSON. Reopen through File → Open project. File → Save to My sequences keeps a named copy in this browser; saved ones appear at the bottom of the sequence list.</p>
@@ -2644,20 +2697,22 @@ float along(int i,vec3 p,out vec3 off,out vec3 dir){vec3 a=JA[i].xyz,b=JB[i].xyz
 float push(int i,float s){float f=clamp(s/JC[i].w,0.,1.)*3.;vec4 p=JP[i];return f<1.?mix(p.x,p.y,f):f<2.?mix(p.y,p.z,f-1.):mix(p.z,p.w,f-2.);}
 float streamR(int i,float s){float h=JC[i].w-s;return (JA[i].w+JB[i].w*s)*(1.+JE[i].w*exp(-sq(h/(1.3*(JA[i].w+JB[i].w*JC[i].w)))));}
 float ageAt(int a,vec2 q,float z,float lod){vec2 g=q/(2.*HALF)+.5;if(any(lessThan(g,vec2(.006)))||any(greaterThan(g,vec2(.994))))return 0.;return textureLod(vol,vec3((g.x+float(a))/3.,g.y,z/per[a]),lod).r;}
-const float SK[3]=float[3](.5,1.6,4.4);
+// The three stored ages are laid along the stream as six stages, each at its natural length where the stream is at distance SK:
+// with fewer, the billows would be squashed into flat slices before the next stage takes over.
+const float SK[6]=float[6](.5,.86,1.48,2.54,4.38,7.52);const int AG[6]=int[6](0,0,1,1,2,2);
 // Which stored stages of the jet serve distance s, and how they are laid along it for gas that left when the phase was f (metres):
 // na, nb = the stages, wb = how much of the second, za, zb = phase along each, ma, mb = its roll about the axis.
 struct Lay{int na,nb;float wb,za,zb;mat2 ma,mb;};
-void lay1(int n,float f,float seed,out float z,out mat2 m){float sk=SK[n];z=f/((1.+sk/5.)*(.05+.075*sk))+seed*3.7*float(n+1);float h=z*.045+seed*2.4+float(n)*2.1,c=cos(h),t=sin(h);m=mat2(c,t,-t,c);}
-Lay layOut(float s,float f,float seed){float l=log(max(s,.05)),a=log(SK[0]),b=log(SK[1]),c=log(SK[2]),k=l<b?clamp((l-a)/(b-a),0.,1.):1.+clamp((l-b)/(c-b),0.,1.);
- Lay o;o.na=int(min(floor(k),1.));o.nb=o.na+1;o.wb=smoothstep(.32,.68,k-float(o.na));lay1(o.na,f,seed,o.za,o.ma);lay1(o.nb,f,seed,o.zb,o.mb);return o;}
+void lay1(int n,float f,float seed,out float z,out mat2 m){float sk=SK[n];z=f/((1.+sk/5.)*(.053+.088*sk))+seed*3.7*float(n+1);float h=z*.045+seed*2.4+float(n)*2.1,c=cos(h),t=sin(h);m=mat2(c,t,-t,c);}
+Lay layOut(float s,float f,float seed){float k=clamp(log(max(s,.05)/SK[0])/log(1.72),0.,5.);
+ Lay o;o.na=int(min(floor(k),4.));o.nb=o.na+1;o.wb=smoothstep(.3,.7,k-float(o.na));lay1(o.na,f,seed,o.za,o.ma);lay1(o.nb,f,seed,o.zb,o.mb);return o;}
 // gas of the baked jet at cross-stream offset q (in radii); jn = finer turbulence riding along with it, drawn out into
 // streaks where the flow is still fast
 float jn;
 float jetGas(Lay o,vec2 q,float s,float seed,float lod){
  vec2 fine=fray.y*vec2(1.,mix(.22,1.,smoothstep(.1,1.3,s)));float v=0.;jn=0.;
- if(o.wb<.996){vec2 e=o.ma*q;v+=(1.-o.wb)*ageAt(o.na,e,o.za,lod);jn+=(1.-o.wb)*(textureLod(nv,vec3(e*fine.x,o.za*fine.y)+float(o.na)*.37+seed,lod+1.).r-.5);}
- if(o.wb>.004){vec2 e=o.mb*q;v+=o.wb*ageAt(o.nb,e,o.zb,lod);jn+=o.wb*(textureLod(nv,vec3(e*fine.x,o.zb*fine.y)+float(o.nb)*.37+seed,lod+1.).r-.5);}
+ if(o.wb<.996){vec2 e=o.ma*q;v+=(1.-o.wb)*ageAt(AG[o.na],e,o.za,lod);jn+=(1.-o.wb)*(textureLod(nv,vec3(e*fine.x,o.za*fine.y)+float(o.na)*.37+seed,lod+1.).r-.5);}
+ if(o.wb>.004){vec2 e=o.mb*q;v+=o.wb*ageAt(AG[o.nb],e,o.zb,lod);jn+=o.wb*(textureLod(nv,vec3(e*fine.x,o.zb*fine.y)+float(o.nb)*.37+seed,lod+1.).r-.5);}
  jn=clamp(.5+jn/sqrt(1.-2.*o.wb+2.*o.wb*o.wb),0.,1.);return v;}
 // How much gas lies between a point of the jet and the outside, in radii of full density, worked out beforehand for six
 // directions: ja = +x, -x, +y, -y across the stored jet, jb = +z, -z along it.
@@ -2685,6 +2740,9 @@ float diamonds(int i,float s,float l,float rb,float rc,float u,float re){
  return KS[i].w*pow(max(0.,1.-s/KS[i].z),.7)*mix(1.,.62,min(n,4.)*.25)*d;}
 // where the detailed jet dissolves into the live gas (1 before, 0 after); x is any smooth noise from 0 to 1, for a ragged seam
 float keep(int i,float s,float x){float h=JD[i].z;return 1.-smoothstep(x-.2,x+.2,clamp((s/h-.5)/.5,0.,1.)*1.4-.2);}
+// How much of the live gas a stream stands in for, anywhere inside its outline (g = how far outside that, in radii), whether or
+// not it has a billow just there: otherwise the live gas would show through its gaps, darker and cut off where they begin.
+float veil(int i,float s,float x,float g){return keep(i,s,x)*(1.-smoothstep(-.05,0.,g))*smoothstep(.02,.2,push(i,s));}
 // how thick the fog is at distance s: it only forms as moist air mixes in, so the first metre is thin and streaky
 float thick(int i,float s,float r){float pc=push(i,s);return mix(mix(.2,.5,smoothstep(.4,.95,pc)),1.,smoothstep(.1,1.7,s))*(.55+.45*min(1.,.16/r))*smoothstep(0.,.35,pc);}
 // density of stream i at p; r returns its local radius, gap how far outside it p is, s how far down it. Where there is gas,
@@ -2705,7 +2763,7 @@ float stream(int i,vec3 p,float px,bool light,out float r,out float gap,out floa
   sheath=shell*(.25+2.6*smoothstep(.4,.95,pc))*exp(-.75*w)*smoothstep(0.,.35*re,s)*S*smoothstep(0.,.35,pc);
   d+=sheath*exp(-sq((l*wob-rb)/ws))+dia/rj*diamonds(i,s,l*wob,rb,rc,w,re)*(.75+.5*(1.-jn))*smoothstep(0.,.35,pc);}
  if(light&&d>.002){
-  deep=mix(o.wb<.996?deep1(o.na,o.ma*q,o.za,sun,vec3(0.,1.,0.),o.ma,u,v,dir):vec3(0.),o.wb>.004?deep1(o.nb,o.mb*q,o.zb,sun,vec3(0.,1.,0.),o.mb,u,v,dir):vec3(0.),o.wb)*tk*r*(1.-.6*near);
+  deep=mix(o.wb<.996?deep1(AG[o.na],o.ma*q,o.za,sun,vec3(0.,1.,0.),o.ma,u,v,dir):vec3(0.),o.wb>.004?deep1(AG[o.nb],o.mb*q,o.zb,sun,vec3(0.,1.,0.),o.mb,u,v,dir):vec3(0.),o.wb)*tk*r*(1.-.6*near);
   // the smooth shell of the first cells: lit on the side that faces the light
   vec3 n=off/max(l,1e-4);deep+=sheath*ws*vec3(1.5-1.3*dot(n,sun),1.5-1.3*n.y,1.5+1.3*n.y);
   deep*=sigJ*.62;}
@@ -2738,16 +2796,17 @@ vec4 marchGas(vec3 eye,vec3 d,float end,float jit,vec2 at8,out float depth){
   if(t>=end||T<.025)break;
   vec3 p=eye+d*t;float st=1e9,k=0.,kj=0.;
   // streams
-  int who=-1;float rw=1.,sw=0.,nw=.5;
+  int who=-1;float rw=1.,sw=0.,nw=.5,qw=-1.,gw=0.;
   vec3 deep=vec3(0.),dp;
   for(int h=0;h<H;h++){vec2 e=span[h];if(t>e.y)continue;if(t<e.x){st=min(st,e.x-t+.004);continue;}
    float r,gap,s;float q=stream(hit[h],p,t*pix,true,r,gap,s,dp);
-   st=min(st,gap>0.?max(gap*.8,.12*r)+.01:max(.2*r,.012));if(q>0.){deep=(deep*kj+dp*q)/(kj+q);if(q>kj){who=hit[h];rw=r;sw=s;nw=jn;}kj+=q;}}
+   st=min(st,gap>0.?max(gap*.8,.12*r)+.01:max(.2*r,.012));if(gap<0.&&s>0.&&s<JC[hit[h]].w&&q>qw){who=hit[h];rw=r;sw=s;nw=jn;qw=q;gw=gap;}
+   if(q>0.){deep=(deep*kj+dp*q)/(kj+q);kj+=q;}}
   // live gas
   if(t<t1){if(t<t0)st=min(st,t0-t+.01);else{
    vec3 g=toG(p),m=met(g);float cs=GH*max(max(m.x,m.z),m.y);ivec3 bk=clamp(ivec3(g/2.),ivec3(0),EN-1);float far=clearOf(occ,bk);
    if(far>.5){vec3 e=(mix(toW((vec3(bk)-far+1.)*2.),toW((vec3(bk)+far)*2.),step(0.,d))-p)/d;st=min(st,max(min(min(e.x,e.y),e.z),0.)+cs*(.05+.5*fract(jit+float(n)*.618)));}
-   else{float fine=min(cs*.5*(1.+t*.02),.07+.006*t)*mix(1.7,1.,T);st=min(st,fine);float hide=who>=0?1.-keep(who,sw,nw)*smoothstep(.02,.2,push(who,sw)):1.,c=hide>.02?textureLod(dens,(g/GN).xzy,0.).r*hide:0.;
+   else{float fine=min(cs*.5*(1.+t*.02),.07+.006*t)*mix(1.7,1.,T);st=min(st,fine);float hide=who>=0?1.-veil(who,sw,nw,gw/rw):1.,c=hide>.02?textureLod(dens,(g/GN).xzy,0.).r*hide:0.;
     vec3 rim=min(g,GN-g);c*=clamp(min(rim.x,rim.z)*.14,0.,1.)*clamp((GN.y-g.y)*.2,0.,1.)*(GR[2].y>1.?clamp(g.y*.2,0.,1.):1.);
     if(c>FA*1.6){float lod=log2(max(t*pix,fine*.42)/(tile/128.))+.7*(jit-.5);k=carved(c,turb(p,g,lod),edge*(1.+.5*max(lod,0.)));}
     }}
@@ -2759,7 +2818,7 @@ vec4 marchGas(vec3 eye,vec3 d,float end,float jit,vec2 at8,out float depth){
    // the gas just toward the light gives each billow its own lit and dark side
    vec4 l=vec4(1.);if(t>=b0&&t<b1){vec3 u=(toG(p)/GN).xzy;l=vec4(textureLod(lit,u,0.).rg,textureLod(sky,u,0.).rg);}
    // (a stream that is already in the shade of the bank round it has only scattered light left, which reaches all of it alike)
-   vec3 tau=deep*mix(.15,1.,smoothstep(.15,.95,l.r));if(kj>k)l=mix(l,sqrt(l),.6);
+   vec3 tau=deep*1.65*mix(.15,1.,smoothstep(.15,.95,l.r));if(kj>k)l=mix(l,sqrt(l),.45);
    if(k>kj&&T*k*st>.0012){float x=.05,m=0.;for(int j=0;j<2;j++){vec3 q=p+sun*x,g=toG(q);float c=textureLod(dens,(g/GN).xzy,0.).r;if(c>FA*1.6)m+=carved(c,turb1(sun*x,2.),edge*2.)*(j==0?.11:.165);x+=.1;}tau=vec3(m*sigG,m*sigG,0.);}else if(k>kj)tau=vec3(vec2(k*.2*sigG),0.);
    float direct=.4*exp(-tau.x)*l.r+.3*exp(-.28*tau.x)*mix(l.r,l.g,.6)+.3*exp(-.06*tau.x)*mix(l.g,1.,.5);
    vec3 li=gasLight(p,d,direct*ph,l.b*(.5+.5*exp(-.5*tau.y)),l.a*(.5+.5*exp(-.5*tau.z)));
@@ -3086,6 +3145,8 @@ const paths={
  repeat:'M4 11V8q0-2 2-2h13l-3-3m3 3-3 3M20 13v3q0 2-2 2H5l3 3m-3-3 3-3',
  mouse:'M5 9a7 7 0 1 1 14 0v6a7 7 0 1 1-14 0zM12 2v8M5 10h14',folder:'M2 6h8l2 2h10v12H2ZM2 10h20',
  empty:'M3 3h18v18H3Z',check:'M3 3h18v18H3ZM6 12l4 4 8-9',hurdle:'M4 21V7m16 14V7M4 9h16v5H4ZM2 21h4m12 0h4',
+ camera:'M2 8h13v10H2ZM15 11.500l7-4v11l-7-4M5 8a2.500 2.500 0 1 1 3.500 0M9.500 8a2.500 2.500 0 1 1 3.500 0',lock:'M5 11h14v10H5ZM8 11V7a4 4 0 0 1 8 0v4M12 15v2',
+ move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3',turn:'M20 12a8 8 0 1 1-3-6.200M17.500 2v4.500H13M12 9l3 3-3 3-3-3Z',
 }
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path '+(['play','pause','start','end','prev','next'].includes(k)?'fill="currentColor" ':'')+'d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(el=>{el.insertAdjacentHTML('afterbegin',icon(el.dataset.i));if(el.title)el.setAttribute('aria-label',el.title)})
@@ -3108,7 +3169,7 @@ let graphDirty=true,sceneDirty=true,oldHead=-1,historyCache=[],toastTimer,drag=n
 function toast(t){clearTimeout(toastTimer);$('toast').textContent=t;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2200)}
 function field(el,value){if(document.activeElement!==el)el.value=value}
 function blink(el,on){el.classList.toggle('on',!!on);el.setAttribute('aria-pressed',!!on)}
-function project(){return {version:1,physics:1,end,track,sequence,solo:[...soloed],rollFrame,world,fill,rampAuto,objects:objects.map(o=>({...o})),tank:{bar:fullBar,litres:sizeL}}}
+function project(){return {version:1,physics:1,end,track,sequence,solo:[...soloed],rollFrame,world,fill,rampAuto,objects:objects.map(o=>({...o})),tank:{bar:fullBar,litres:sizeL},...camPack()}}
 function snap(){return JSON.stringify(project())}
 function record(){undoStack.push(snap());if(undoStack.length>70)undoStack.shift();redoStack=[]}
 function invalidate(edit=true){if(edit)sequence='custom';historyCache=[];graphDirty=sceneDirty=true;oldHead=-1}
@@ -3168,7 +3229,7 @@ function restore(obj){
  // Obstacles (files from before they existed have none).
  objects=(Array.isArray(obj.objects)?obj.objects:[]).filter(o=>o&&KINDS[o.kind]&&[o.x,o.z,o.w,o.h,o.d].every(Number.isFinite)).slice(0,40)
   .map(o=>({kind:o.kind,x:cl(o.x,-500,500),z:cl(o.z,-2000,500),w:cl(o.w,.3,30),h:cl(o.h,.3,8),d:cl(o.d,.3,30)}))
- objPick=-1;propsChanged()
+ objPick=-1;propsChanged();camLoad(obj)
  syncWorld();live=initial();clearWake()
  rollFrame=obj.physics===1&&Number.isInteger(obj.rollFrame)?cl(obj.rollFrame,0,1440):0;end=obj.end;track=input;sequence=['demo','test','hover','roll','ramp','empty'].includes(obj.sequence)||typeof obj.sequence==='string'&&obj.sequence.startsWith('my:')&&mine().some(s=>'my:'+s.name===obj.sequence)?obj.sequence:'custom'
  // Older files keep one soloed channel as a number, -1 for none.
@@ -3179,7 +3240,11 @@ function restore(obj){
 function undo(red=false){
  let from=red?redoStack:undoStack,to=red?undoStack:redoStack
  if(!from.length)return
- pause();to.push(snap());restore(JSON.parse(from.pop()))
+ pause()
+ const was=snap(),next=JSON.parse(from.pop()),rest=o=>JSON.stringify({...o,cams:0,camMain:0,camLook:0});to.push(was)
+ // A step that only touched the cameras leaves the car and the view alone.
+ if(rest(JSON.parse(was))===rest(next)){camLoad(next);camChanged();hints();refresh();return}
+ restore(next)
 }
 $('undo').onclick=()=>undo();$('redo').onclick=()=>undo(true)
 function download(){
@@ -3190,7 +3255,7 @@ $('save').onclick=download
 $('load').onchange=async e=>{
  let file=e.target.files[0];if(!file)return
  let pre=snap()
- try{if(file.size>1e6)throw Error();let obj=JSON.parse(await file.text());setManual(false);pause();restore(obj);undoStack.push(pre);redoStack=[];seek(1);toast(obj.physics===1?'Project loaded':'Original keys loaded · Motion now uses physics')}catch{toast('Choose a Roadster motion JSON file')}
+ try{if(file.size>1e6)throw Error();let obj=JSON.parse(await file.text());setManual(false);pause();camSel=-1;camView=false;restore(obj);undoStack.push(pre);redoStack=[];seek(1);toast(obj.physics===1?'Project loaded':'Original keys loaded · Motion now uses physics')}catch{toast('Choose a Roadster motion JSON file')}
  e.target.value=''
 }
 function valueAt(i,f){
@@ -3268,6 +3333,7 @@ function isolate(list,add=false){
 const chosenList=()=>[...chosen].sort((a,b)=>a-b)
 const how=e=>e&&(e.shiftKey?'range':e.ctrlKey||e.metaKey?'toggle':'')||''
 function select(i,mode=''){
+ if(camOn()){camSel=-1;camPanel();hints()}
  if(mode==='toggle'&&chosen.has(i)&&chosen.size>1){chosen.delete(i);if(selected===i)selected=chosenList()[0]}
  else{
   if(mode==='range'){const a=min(selected,i),b=max(selected,i);for(let j=a;j<=b;j++)chosen.add(j)}
@@ -3279,6 +3345,7 @@ function select(i,mode=''){
  let node=$('node'+selected);if(node){let a=node.getBoundingClientRect(),b=$('tree').getBoundingClientRect();if(a.bottom>b.bottom)$('tree').scrollTop+=a.bottom-b.bottom;if(a.top<b.top)$('tree').scrollTop+=a.top-b.top}
 }
 function selectAll(list,add=false){
+ if(camOn()){camSel=-1;camPanel();hints()}
  chosen=new Set(add?[...chosen,...list]:list)
  if(!chosen.has(selected))selected=list[0]
  for(const i of list)folded[i>>2]=false
@@ -3324,7 +3391,7 @@ function releaseTest(){
 $('test').onlostpointercapture=releaseTest
 $('start').onclick=()=>seek(1);$('finish').onclick=()=>seek(end)
 function jump(dir){
- let arr=(barsView?track.flatMap((t,i)=>firings(i).flatMap(b=>[b.f0,b.f1])):track.flatMap(t=>t.k.map(k=>k[0]))).filter(f=>f<=end)
+ let arr=(camOn()&&cams[camSel].keys.length?cams[camSel].keys.map(k=>k[0]):barsView?track.flatMap((t,i)=>firings(i).flatMap(b=>[b.f0,b.f1])):track.flatMap(t=>t.k.map(k=>k[0]))).filter(f=>f<=end)
  seek(dir>0?min(end,...arr.filter(f=>f>round(current))):max(1,...arr.filter(f=>f<round(current))))
 }
 $('previous').onclick=()=>jump(-1);$('next').onclick=()=>jump(1)
@@ -3336,19 +3403,28 @@ $('fold').onclick=()=>{let v=!folded.every(Boolean);folded=folded.map(()=>v);roo
 const menu=$('menu')
 function popup(anchor,items){
  if(menu.dataset.for===anchor.id&&!menu.hidden){menu.hidden=true;return}
- menu.dataset.for=anchor.id;menu.innerHTML='';menu.hidden=false;menu.style.left=anchor.offsetLeft+'px'
- for(let [label,cb,shortcut] of items){let b=document.createElement('button');b.textContent=label;if(shortcut)b.innerHTML+='<kbd>'+shortcut+'</kbd>';b.onclick=()=>{menu.hidden=true;cb()};menu.append(b)}
+ menu.dataset.for=anchor.id;menu.innerHTML='';menu.hidden=false;menu.style.left=anchor.offsetLeft+'px';menu.style.top=''
+ for(let [label,cb,shortcut] of items){if(!label){menu.append(document.createElement('hr'));continue}let b=document.createElement('button');b.textContent=label;if(shortcut)b.innerHTML+='<kbd>'+shortcut+'</kbd>';b.onclick=()=>{menu.hidden=true;cb()};b.disabled=!cb;menu.append(b)}
+ if(!['file','edit'].includes(anchor.id)){const b=anchor.getBoundingClientRect();menu.style.left=max(4,min(b.left,innerWidth-menu.offsetWidth-6))+'px';menu.style.top=max(4,min(b.bottom+3,innerHeight-menu.offsetHeight-6))+'px'}
+}
+function camMenu(){
+ const c=theCam()
+ popup($('camBtn'),[['Add camera',camPlace],['Add camera at this view',camFromView],[],
+  [camView?'Leave camera view':'Look through '+(c?c.name:'camera'),c&&camEnter,'L'],['Move '+(c?c.name:'camera')+' to this view',c&&!camView&&camAlign],['Lock camera to view'+(camLock?' ✓':''),c&&camLockSet]])
+}
+function addMenu(){
+ const {x,y}=ptr;popup({id:'addAt',getBoundingClientRect:()=>({left:x-10,bottom:y-14})},[['Camera',camPlace],['Camera at this view',camFromView],[],...Object.keys(KINDS).map(k=>[KINDS[k].label,()=>{addObject(k);if($('objPanel').hidden)$('objBtn').click()}])])
 }
 $('file').onclick=()=>popup($('file'),[['New sequence',()=>changePreset('empty')],['Save to My sequences…',()=>openMine(true)],['My sequences…',()=>openMine(false)],['Open project…',()=>$('load').click()],['Save project…',download,'Ctrl S']])
 $('edit').onclick=()=>popup($('edit'),[['Undo',()=>undo(),'Ctrl Z'],['Redo',()=>undo(true),'Ctrl Shift Z'],[barsView?'Add bar':'Insert key',insert,'I'],[barsView?'Delete bar':'Remove key',()=>del(),'Del'],[manual?'Fire roll sequence':'Insert roll keys',toggleRoll,'B'],['Select all thrusters',()=>selectAll(names.map((_,i)=>i)),'Ctrl A'],['Clear selected tracks',()=>del(true)],['Clear all tracks',()=>changePreset('empty')],[units==='s'?'Show time in frames':'Show time in seconds',()=>{$('units').value=units==='s'?'f':'s';$('units').dispatchEvent(new Event('change'))}]])
 $('help').onclick=()=>{pause();keys={};$('info').showModal()}
-window.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&!['file','edit'].includes(e.target.id))menu.hidden=true})
+window.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&!e.target.closest?.('#file,#edit,#camBtn'))menu.hidden=true})
 function tree(){
  let t=$('tree'),y=t.scrollTop;t.innerHTML=''
  // A group row carries a box that selects all of its thrusters (with Ctrl, Cmd or Shift, adds them).
  function node(depth,arrow,kind,label,action,index=-1,group=null,tip=''){
  let row=document.createElement('div'),ch=index>=0
- row.className='object'+(ch&&chosen.has(index)?' sel':'');row.style.paddingLeft=5+depth*14+'px'
+ row.className='object'+(ch&&lit(index)?' sel':'');row.style.paddingLeft=5+depth*14+'px'
  if(ch)row.id='node'+index
  row.innerHTML='<button class=node>'+(arrow?icon(arrow):'')+'<span style="color:'+(ch?color(index):kind==='cube'?'#ffad56':'#bfcedc')+'">'+icon(kind)+'</span>'+label+'</button>'
  row.firstChild.onclick=action
@@ -3356,6 +3432,15 @@ function tree(){
  if(group){let b=document.createElement('button');b.innerHTML=icon(group.every(i=>chosen.has(i))?'check':'empty');b.title=tip||'Select all '+label.toLowerCase()+' (Ctrl or ⌘ adds them)';b.onclick=e=>selectAll(group,!!how(e));row.append(b)}
  t.append(row)
  }
+ cams.forEach((c,i)=>{
+  const row=document.createElement('div'),b=document.createElement('button'),view=document.createElement('button'),eye=document.createElement('button')
+  row.className='object'+(i===camSel?' sel':'');row.style.paddingLeft='5px'
+  b.className='node';b.innerHTML='<span class=orange>'+icon('camera')+'</span>';b.append(c.name);b.onclick=()=>{camPick(i);if(innerWidth<900)$('side').classList.add('show')};b.ondblclick=()=>{$('camName').focus();$('camName').select()};b.title='Double-click to rename'
+  view.innerHTML=icon(camView&&i===camMain?'check':'focus');view.title=i===camMain?'Look through this camera (the scene camera)':'Look through this camera';view.style.color=i===camMain?'#ffa457':''
+  view.onclick=()=>{if(camView&&camMain===i)camThrough(false);else{camMain=i;camThrough(true)}tree()}
+  eye.innerHTML=icon(c.hide?'hide':'eye');eye.title='Show or hide this camera in the view';eye.onclick=()=>camHide(i)
+  row.append(b,view,eye);t.append(row)
+ })
  node(0,rootOpen?'down':'right','cube','Tesla Roadster',()=>{rootOpen=!rootOpen;tree()},-1,names.map((_,i)=>i),'Select all thrusters (Ctrl A)')
  if(rootOpen)for(let j of [0,1,2]){
  node(1,folded[j]?'right':'down','folder',groupNames[j],()=>{folded[j]=!folded[j];tree()},-1,[0,1,2,3].map(n=>j*4+n))
@@ -3366,17 +3451,25 @@ function tree(){
 function channels(){
  $('channels').innerHTML='<div id=channelsTitle>'+icon('tree')+' Thrusters <div class=spacer></div>Power</div>'
  names.forEach((name,i)=>{
- let row=document.createElement('div');row.className='track'+(chosen.has(i)?' sel':'')+(chosen.size>1&&i===selected?' lead':'')+(!active(i)?' off':'');row.style.setProperty('--track',color(i))
+ let row=document.createElement('div');row.className='track'+(lit(i)?' sel':'')+(lit(i)&&chosen.size>1&&i===selected?' lead':'')+(!active(i)?' off':'');row.style.setProperty('--track',color(i))
  row.innerHTML=icon('rocket')+'<span class=name>'+name+'</span><span class=amount id="v'+i+'"></span><button class="solo '+(soloed.has(i)?'on':'')+'" title="Solo '+name+' (Ctrl or ⌘ adds it to the solo)">'+icon('solo')+'</button><button title="Mute '+name+'">'+icon(track[i].mute?'hide':'eye')+'</button>'
  row.querySelector('svg').style.color=color(i)
  row.onclick=e=>{if(e.target.closest('button'))return;select(i,how(e));if(innerWidth<900)$('side').classList.add('show')}
  let bs=row.querySelectorAll('button');bs[0].onclick=e=>isolate([i],!!how(e));bs[1].onclick=()=>mute([i])
  $('channels').append(row)
  })
+ // The cameras share one row, which shows the selected one, or the scene camera.
+ const c=theCam();if(!c)return
+ const n=cams.indexOf(c),row=document.createElement('div'),name=document.createElement('span'),b=document.createElement('button')
+ row.className='track cam'+(n===camSel?' sel':'');row.style.setProperty('--track','#ffa53a');row.innerHTML=icon('camera');row.firstChild.style.color='#ffa53a'
+ name.className='name';name.textContent=c.name;b.innerHTML=icon('focus');b.title='Look through this camera (L)';b.className=camView?'on':'';b.onclick=()=>{camEnter();refresh()}
+ row.onclick=e=>{if(e.target.closest('button'))return;camPick(n);if(innerWidth<900)$('side').classList.add('show')}
+ row.append(name,b);$('channels').append(row)
 }
 function refresh(){tree();channels();graphDirty=sceneDirty=true;oldHead=-1;display()}
 function display(){
  const list=chosenList(),many=list.length>1
+ camShown=''
  $('chName').textContent=many?list.length+' thrusters':names[selected];$('chIcon').style.color=color(selected)
  $('chList').hidden=!many;$('chList').textContent=list.map(i=>codes[i]).join(' ')
  $('enabled').innerHTML=icon(track[selected].mute?'hide':'eye');blink($('solo'),list.every(i=>soloed.has(i)))
@@ -3399,14 +3492,14 @@ function updateLabels(){
  $('test').textContent=manual?'Fire selected':'Hold to test'
  $('test').title=manual?'Fire selected jet at Drive power (J)':'Test one jet from this frame. Release to restore.'
  $('fireBtn').textContent='Fire '+(many?list.length+' jets':codes[selected])
- $('chID').textContent=many?(list.reduce((u,i)=>u+rated[i],0)/1000).toFixed(1)+' kN total':codes[selected]+' · '+(rated[selected]/1000).toFixed(2)+' kN'
+ if(!camOn())$('chID').textContent=many?(list.reduce((u,i)=>u+rated[i],0)/1000).toFixed(1)+' kN total':codes[selected]+' · '+(rated[selected]/1000).toFixed(2)+' kN'
  const keyTotal=list.reduce((u,i)=>u+track[i].k.length,0)
  const barTotal=barsView?list.reduce((u,i)=>u+firings(i).length,0):0
  $('keyCount').textContent=manual?'Direct input':barsView?barTotal+(barTotal===1?' bar':' bars')+(many?' on '+list.length+' tracks':''):keyTotal+(keyTotal===1?' key':' keys')+(many?' on '+list.length+' tracks':'')
 
  field($('frameIn'),atUnits(f));field($('powerIn'),val);$('powerRange').value=val
  $('powerRange').style.background='linear-gradient(90deg,'+color(selected)+' '+val+'%,#202124 '+val+'%)'
- $('selection').textContent='('+(units==='s'?secs(f).toFixed(2)+' s':f)+') Roadster  |  '+(many?list.length+' thrusters':names[selected])
+ $('selection').textContent='('+(units==='s'?secs(f).toFixed(2)+' s':f)+') '+(camOn()?'Scene Collection  |  '+cams[camSel].name:'Roadster  |  '+(many?list.length+' thrusters':names[selected]))
  $('clock').textContent=[Math.floor((f-1)/1440),Math.floor((f-1)/24)%60,(f-1)%24].map(n=>String(n).padStart(2,'0')).join(':')
  $('remove').disabled=barsView?!barsHere().length:!keyed()
  $('insert').style.color=!barsView&&keyed()?'#ffe1a6':''
@@ -3414,10 +3507,14 @@ function updateLabels(){
 let sheet=$('sheet'),graph=$('graph'),cursor=$('cursor'),tw=0,th=0,rh=0,scale=1
 const px=f=>10+(tw-20)*(f-1)/(end-1),frameAt=x=>cl(round(1+(x-10)*(end-1)/(tw-20)),1,end)
 const py=(i,v)=>26+(i+1)*rh-5-(rh-10)*v/100
+let drawnOnce=false
 function resize(){
- size();tw=sheet.clientWidth;th=sheet.clientHeight;rh=(th-26)/N;scale=min(2,max(1,devicePixelRatio))
+ const was=[r.domElement.width,r.domElement.height]
+ size();tw=sheet.clientWidth;th=sheet.clientHeight;rh=(th-26)/(N+(cams.length?1:0));scale=min(2,max(1,devicePixelRatio))
  for(let e of [graph,cursor]){e.width=round(tw*scale);e.height=round(th*scale);e.getContext('2d').setTransform(scale,0,0,scale,0,0)}
  graphDirty=sceneDirty=true;oldHead=-1
+ // Resizing empties the canvases. Draw straight away, so the page does not blink until the next frame.
+ if(drawnOnce){drawGraph();drawCursor();if(was[0]!==r.domElement.width||was[1]!==r.domElement.height){positionCamera(shown);drawScene(shown);sceneDirty=true};oldHead=-1}
 }
 new ResizeObserver(resize).observe(sheet);new ResizeObserver(resize).observe($('stage'))
 $('sash').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);e.target.onpointermove=a=>{if(e.target.hasPointerCapture(e.pointerId))document.documentElement.style.setProperty('--timeline',cl(innerHeight-a.clientY-24,222,max(225,innerHeight-311))+'px')}}
@@ -3429,7 +3526,7 @@ function drawGraph(){
  rect(0,0,tw,26,'#262729')
  for(let i=0;i<N;i++){
  let y=26+i*rh
- rect(0,y,tw,rh,chosen.has(i)?(i===selected?'#34495e':'#2f4253'):i%2?'#323336':'#2e2f32')
+ rect(0,y,tw,rh,lit(i)?(i===selected?'#34495e':'#2f4253'):i%2?'#323336':'#2e2f32')
  rect(0,round(y),tw,1,'#1e20234d')
  }
  g.font='11px Arial';g.textAlign='center';g.textBaseline='middle'
@@ -3470,12 +3567,19 @@ function drawGraph(){
  g.fillStyle=color(i)+'21';g.fill()
  }
  if(!barsView)for(let [f,v] of keys){
- let x=px(f),y=py(i,v),d=chosen.has(i)?5:4.4
+ let x=px(f),y=py(i,v),d=lit(i)?5:4.4
  g.beginPath();g.moveTo(x,y-d);g.lineTo(x+d,y);g.lineTo(x,y+d);g.lineTo(x-d,y);g.closePath()
- g.fillStyle=chosen.has(i)?'#ffb942':'#e0e1e4';g.fill()
+ g.fillStyle=lit(i)?'#ffb942':'#e0e1e4';g.fill()
  g.lineWidth=1.1;g.strokeStyle='#191a1b';g.stroke()
  }
  g.globalAlpha=1
+ }
+ const cam=theCam()
+ if(cam){
+  const y=26+N*rh,m=y+rh/2,on=camOn();rect(0,y,tw,rh,on?'#34495e':'#2b2c2f');rect(0,round(y),tw,1,'#0e0f11')
+  const k=cam.keys.filter(k=>k[0]<=end)
+  if(k.length>1)rect(px(k[0][0]),m-1.5,px(k[k.length-1][0])-px(k[0][0]),3,on?'#ffa53a8c':'#ffa53a55')
+  for(const [f] of k){const x=px(f),d=on?5:4.4;g.beginPath();g.moveTo(x,m-d);g.lineTo(x+d,m);g.lineTo(x,m+d);g.lineTo(x-d,m);g.closePath();g.fillStyle=on?'#ffb942':'#e0e1e4';g.fill();g.lineWidth=1.1;g.strokeStyle='#191a1b';g.stroke()}
  }
  if(rollFrame&&rollFrame<=end){
   g.fillStyle='#f5b865';let l=px(rollFrame),r=px(min(end,rollFrame+48))
@@ -3598,7 +3702,7 @@ function setBars(part,value){
  invalidate();seek(head)
 }
 function drawBars(g,i){
- const t=track[i],on=chosen.has(i),c=color(i)
+ const t=track[i],on=lit(i),c=color(i)
  for(const b of firings(i)){
   const x0=px(cl(b.f0,1,end)),x1=px(cl(b.f1,1,end)),top=26+i*rh+2,h=rh-4
   if(x1-x0<1)continue
@@ -3665,8 +3769,15 @@ function barDrag(d,x,y){
  }
  invalidate();display()
 }
+function camHit(e){
+ const c=theCam(),b=sheet.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(!c||y<26+N*rh)return null
+ let k=null,best=e.pointerType==='touch'?14:8;for(const o of c.keys)if(o[0]<=end){const d=abs(px(o[0])-x);if(d<best){best=d;k=o}}
+ return {c,k,x,f:frameAt(x)}
+}
 cursor.onpointerdown=e=>{
  if(e.button!==0)return
+ const h=camHit(e)
+ if(h){camPick(cams.indexOf(h.c));seek(h.k?h.k[0]:h.f);drag={id:e.pointerId,cam:h.c,ck:h.k,x:h.x,started:false};cursor.setPointerCapture(e.pointerId);return}
  if(barsView){
   const h=hitBar(e)
   if(h.i>=0&&h.i<N)select(h.i,how(e)||'keep')
@@ -3681,6 +3792,15 @@ cursor.onpointerdown=e=>{
  cursor.setPointerCapture(e.pointerId)
 }
 cursor.onpointermove=e=>{
+ if(drag?.cam){
+  if(drag.id!==e.pointerId)return
+  const {cam,ck}=drag,x=e.clientX-sheet.getBoundingClientRect().left,f=frameAt(x)
+  if(!ck){if(current!==f)seek(f);return}
+  if(!drag.started){if(abs(x-drag.x)<3)return;record();drag.started=true}
+  cursor.style.cursor='grabbing';if(cam.keys.some(o=>o!==ck&&o[0]===f))return
+  ck[0]=f;cam.keys.sort(byTime);current=f;camChanged(cam);display();return
+ }
+ if(!drag){const h=camHit(e);if(h){cursor.style.cursor=h.k?'grab':'ew-resize';cursor.title=h.k?h.c.name+' key at '+when(h.k[0])+'  |  Drag to move it, right-click to delete it':'Drag to scrub · Double-click to key the camera here';return}}
  if(barsView){
   const h=hitBar(e)
   if(!drag){cursor.style.cursor=h.part==='left'||h.part==='right'?'col-resize':h.part==='power'?'ns-resize':h.part?'grab':'ew-resize';cursor.title=h.bar?barTip(h.bar):'Drag to scrub · Double-click to add a bar';return}
@@ -3709,12 +3829,14 @@ cursor.onpointermove=e=>{
 }
 cursor.onlostpointercapture=()=>drag=null
 cursor.ondblclick=e=>{
+ {const h=camHit(e);if(h){if(!h.k){camPick(cams.indexOf(h.c));camKey(h.f,h.c)}return}}
  if(barsView){const h=hitBar(e);if(h.i<0||h.i>=N||h.bar)return;select(h.i,'keep');seek(h.f);addBars(h.f,chosenList());return}
  let {i,k,f,y}=hit(e);if(i<0||i>=N||k)return
  select(i,'keep');seek(f);setKey(100*cl((26+(i+1)*rh-5-y)/max(1,rh-10)))
 }
 cursor.oncontextmenu=e=>{
  e.preventDefault()
+ {const h=camHit(e);if(h){if(h.k){camPick(cams.indexOf(h.c));seek(h.k[0]);camUnkey(h.k[0],h.c)}return}}
  if(barsView){const h=hitBar(e);if(h.bar){record();seek(current);track[h.i].k=barCut(track[h.i].k,h.bar);invalidate();display()}return}
  let {i,k}=hit(e);if(k){select(i);seek(k[0]);del()}
 }
@@ -4263,7 +4385,7 @@ const marks=rig.map((g,i)=>{
  }
  return shown
 })
-function highlight(){for(let i=0;i<N;i++)for(let o of marks[i])o.visible=chosen.has(i)}
+function highlight(){for(let i=0;i<N;i++)for(let o of marks[i])o.visible=lit(i)&&!camView}
 const stations=[0,.22,.45,.68,.92,1.17,1.43,1.71,2,2.3,2.61,2.93,3.26,3.62,4,4.4,4.84,5.33,5.9]
 const transit=s=>s*(.0022+.0065*s/(1+.047*s*s))
 const sstep=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)}
@@ -4766,20 +4888,22 @@ function cameraMode(i){
  mode=i;[angle,elev,zoom]=world==='ramp'&&i===0?[1.36,.095,1]:modes[i];panX=panY=0;userView()
 }
 function userView(){
+ if(camView&&cams[camMain]){$('cam').value='cam:'+camMain;$('pov').textContent='Camera Perspective';sceneDirty=true;return}
  $('cam').selectedIndex=mode;$('pov').textContent=(mode?$('cam').options[mode].text:'User')+' Perspective'
  sceneDirty=true
 }
-$('cam').onchange=e=>cameraMode(e.target.selectedIndex)
-$('focus').onclick=()=>{panX=panY=0;zoom=modes[mode][2];sceneDirty=true}
+$('cam').onchange=e=>{const v=e.target.value;if(v.startsWith('cam:')){camMain=+v.slice(4);camThrough(true);refresh()}else viewMode(e.target.selectedIndex)}
+$('focus').onclick=()=>{if(camView){camZoom=1;camPan=[0,0];sceneDirty=true;return}panX=panY=0;zoom=modes[mode][2];sceneDirty=true}
 let axesLast=''
 function axes(){
- const tag=angle+' '+elev
+ const Q=camView&&cams[camMain]?camera.quaternion.clone().conjugate():null,tag=Q?Q.toArray().map(x=>x.toFixed(4)).join():angle+' '+elev
  if(tag===axesLast)return
  axesLast=tag
  let v=[[cos(angle),sin(angle)*sin(elev),sin(angle)*cos(elev),'X','#ff5e77',4,3],[sin(angle),-cos(angle)*sin(elev),-cos(angle)*cos(elev),'Y','#8bd649',1,2],[0,cos(elev),sin(elev),'Z','#579eff',5,5]]
+ if(Q)v=v.map((l,i)=>{const d=axesB[i].clone().applyQuaternion(Q);return [d.x,d.y,d.z,...l.slice(3)]})
  $('gizmo').innerHTML=v.flatMap(([x,y,z,k,col,a,b])=>[1,-1].map(s=>({x:x*s*32,y:-y*s*32,z:z*s,k:s>0?k:'',col,id:s>0?a:b}))).sort((a,b)=>a.z-b.z).map(({x,y,z,k,col,id})=>'<g data-mode="'+id+'"><path d="M0 0L'+x+' '+y+'" stroke="'+col+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+(k?9:5)+'" fill="'+(k?col:'#45494c')+'" stroke="'+col+'"/><text x="'+x+'" y="'+y+'">'+k+'</text></g>').join('')
 }
-$('gizmo').onclick=e=>{let a=e.target.closest('g');if(a)cameraMode(+a.dataset.mode)}
+$('gizmo').onclick=e=>{let a=e.target.closest('g');if(a)viewMode(+a.dataset.mode)}
 function positionCamera(q){
  const h=q.alt,drift=mode===6?.91:0,tilt=abs(sin(angle))
  const bodyUp=up.clone().applyQuaternion(q.rot).y
@@ -4823,11 +4947,12 @@ function positionCamera(q){
  }else if(mode===8)dist=34*zoom
  scene.fog.density=world==='ramp'?.004:.022*min(1,10/dist)
  camera.position.set(x+sin(a)*cos(viewEl)*dist,max(.125,y+sin(viewEl)*dist),w+cos(a)*cos(viewEl)*dist)
- camera.lookAt(x,y,w);axes()
+ camera.lookAt(x,y,w);camBase=dist/zoom
  // The nearer the near plane, the coarser the depths far away, so it moves out with the camera. Otherwise surfaces that lie
  // close together, like a shadow on the floor, flicker when seen from a distance.
  const near=cl(dist*.01,.03,.5)
  if(abs(near-camera.near)>1e-4){camera.near=near;camera.updateProjectionMatrix()}
+ camUpdate(q)
 }
 const c=r.domElement,pts=new Map,pinch=()=>{let [a,b]=pts.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 for(let el of document.querySelectorAll('[data-tool]'))el.onclick=()=>{
@@ -4839,32 +4964,45 @@ c.oncontextmenu=e=>e.preventDefault()
 const ray=new T.Raycaster,rigIndex=new Map(rig.map((g,i)=>[g,i]))
 let tap=null
 function pick(e){
+ const n=camAt(e);if(n>=0){camPick(n);return}
  let b=c.getBoundingClientRect()
  ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,(b.top-e.clientY)/b.height*2+1),camera)
  let hit=ray.intersectObject(car,true).find(h=>h.object.isMesh&&!h.object.userData.overlay)
  for(let o=hit?.object;o;o=o.parent)if(rigIndex.has(o)){select(rigIndex.get(o),e.ctrlKey||e.metaKey||e.shiftKey?'toggle':'');return}
+ if(camOn())camPick(-1)
 }
 c.onpointerdown=e=>{
  c.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)
+ if(e.button===0&&pts.size===1&&camGrab(e)){tap=null;return}
  // An obstacle under the pointer is dragged over the ground instead of orbiting the view.
- const n=e.button===0&&pts.size===1&&tool==='orbit'&&!e.shiftKey?propAt(e):-1
+ const n=e.button===0&&pts.size===1&&tool==='orbit'&&!e.shiftKey&&!(camView&&camLock)&&camAt(e)<0?propAt(e):-1
  if(n>=0){startPropDrag(e,n);tap=null;return}
  tap=pts.size===1&&e.button===0?{x:e.clientX,y:e.clientY}:null
 }
-c.onpointerup=e=>{if(propDrag){endPropDrag();return}if(tap&&pts.size===1)pick(e);tap=null}
+c.onpointerup=e=>{if(xf&&xf.drag===e.pointerId){xfEnd(true);return}if(propDrag){endPropDrag();return}if(tap&&pts.size===1)pick(e);tap=null}
 c.onpointermove=e=>{
+ if(xf){if(xf.drag===e.pointerId)xfMove(e);return}
+ if(!pts.size)camHover(e)
  if(propDrag){if(propDrag.id===e.pointerId)movePropDrag(e);return}
  let old=pts.get(e.pointerId);if(!old)return
  if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>4)tap=null
  let sep=pts.size===2?pinch():0;pts.set(e.pointerId,e)
  let dx=e.x-old.x,dy=e.y-old.y
+ if(camView&&cams[camMain]){
+  const pan=e.shiftKey||e.buttons===2||e.buttons===4||tool==='pan',in2=sep?600*Math.log(sep/pinch()):tool==='zoom'&&!pan?6*dy:0
+  if(camLock)camSteerBy(dx,sep||in2?in2:dy,sep||in2?'zoom':pan?'pan':'orbit')
+  else if(sep||in2)camZoom=cl(camZoom*Math.exp(-.0016*in2),.25,6)
+  else if(pan){camPan[0]+=dx/c.clientWidth;camPan[1]+=dy/c.clientHeight}
+  else if(tap===null)camLeave(true)
+  sceneDirty=true;return
+ }
  if(sep)zoom=cl(zoom*sep/pinch(),.39,4)
  else if(e.shiftKey||e.buttons===2||e.buttons===4||tool==='pan'){panX-=dx*zoom*4.3/c.clientHeight;panY+=dy*zoom*4.3/c.clientHeight}
  else if(tool==='zoom')zoom=cl(zoom*Math.exp(.01*dy),.39,4)
  else{angle-=dx*.008;elev=cl(elev+dy*.006,-.042,1.57);mode=0;userView()}
  sceneDirty=true
 }
-c.onlostpointercapture=e=>{pts.delete(e.pointerId);if(propDrag&&propDrag.id===e.pointerId)endPropDrag()};c.onwheel=e=>{e.preventDefault();zoom=cl(zoom*Math.exp(.001*e.deltaY),.39,4);sceneDirty=true}
+c.onlostpointercapture=e=>{pts.delete(e.pointerId);if(xf&&xf.drag===e.pointerId)xfEnd(true);if(propDrag&&propDrag.id===e.pointerId)endPropDrag()};c.onwheel=e=>{e.preventDefault();if(xf)return;if(camView&&cams[camMain]){if(camLock)camSteerBy(0,cl(e.deltaY,-120,120),'zoom');else camZoom=cl(camZoom*Math.exp(-.0012*e.deltaY),.25,6);sceneDirty=true;return}zoom=cl(zoom*Math.exp(.001*e.deltaY),.39,4);sceneDirty=true}
 for(let el of document.querySelectorAll('[data-k]')){
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys[el.dataset.k]=true;el.classList.add('held')}
  el.onlostpointercapture=()=>{keys[el.dataset.k]=false;el.classList.remove('held')}
@@ -4876,6 +5014,7 @@ window.addEventListener('keydown',e=>{
  if(k==='Enter'||k==='Escape')e.target.blur()
  return
  }
+ if(camKeys(e))return
  if(cmd&&k==='KeyA'){e.preventDefault();selectAll(names.map((_,i)=>i));return}
  if(cmd&&['KeyZ','KeyY','KeyS'].includes(k)){
  e.preventDefault();if(k==='KeyS')download();else undo(e.shiftKey||k==='KeyY');return
@@ -4904,7 +5043,7 @@ window.addEventListener('keydown',e=>{
  if(k==='KeyO')toggleDoors()
  if(k==='KeyG')$('wing').click()
  if(k==='KeyR')reset()
- if(k==='KeyC')cameraMode((mode+1)%modes.length)
+ if(k==='KeyC')viewMode(camView?mode:(mode+1)%modes.length)
  if(k==='KeyF')$('focus').click()
  if(k==='KeyM')$('sound').click()
  if(k==='KeyP')setPlume(plumeStyle==='line'?'real':'line')
@@ -4953,7 +5092,7 @@ function frame(now){
  motor.gain.setTargetAtTime(soundOn?min(.035,abs(q.v)*.002):0,t,.04);osc.frequency.value=90+abs(q.v)*9
  }
  gasPace(dt);renderGas(q)
- drawScene(q)
+ drawScene(q);drawnOnce=true
 }
 // Linear scene, multisampled resolve, separable bloom, soft highlight shoulder, sRGB output.
 const colorRT=new T.WebGLRenderTarget(1,1,{samples:r.capabilities.isWebGL2?4:0,type:hdr})
@@ -4995,8 +5134,11 @@ function drawScene(q){
   refl.setSize(max(1,w>>1),max(1,h>>1))
   mirrorCam.copy(camera);mirrorCam.position.y*=-1
   let dir=camera.getWorldDirection(new V);dir.y*=-1
+  // The mirrored view keeps the camera's roll and, turned over, its shift.
+  const top=new V().setFromMatrixColumn(camera.matrixWorld,1);mirrorCam.up.set(-top.x,top.y,-top.z)
+  if(mirrorCam.view){mirrorCam.view.offsetY*=-1;mirrorCam.updateProjectionMatrix()}
   mirrorCam.lookAt(mirrorCam.position.clone().add(dir));mirrorCam.updateMatrixWorld()
-  groundU.projection.value.multiplyMatrices(camera.projectionMatrix,mirrorCam.matrixWorldInverse)
+  groundU.projection.value.multiplyMatrices(mirrorCam.projectionMatrix,mirrorCam.matrixWorldInverse)
   let background=scene.background,show=gasLayer.visible
   const rings=lineRings.visible
   dome.visible=gasLayer.visible=floor.visible=shadows.visible=lineRings.visible=propShadows.visible=false;scene.background=null
@@ -5004,7 +5146,8 @@ function drawScene(q){
   if(show)mirrorGas(mirrorCam)
   scene.background=background;dome.visible=floor.visible=shadows.visible=propShadows.visible=true;gasLayer.visible=show;lineRings.visible=rings
  }
- colorRT.setSize(w,h);r.setRenderTarget(colorRT);r.render(scene,camera)
+ colorRT.setSize(w,h);let img=colorRT
+ if(camView&&cams[camMain]?.dof)img=lensBlur(q,w,h);else{r.setRenderTarget(colorRT);r.render(scene,camera)}
  function pass(dest,src,no,x=0,y=0){
   postU.src.value=src.texture;postU.stageNo.value=no;postU.delta.value.set(x,y)
   r.setRenderTarget(dest);r.render(quadScene,orth)
@@ -5013,11 +5156,12 @@ function drawScene(q){
   for(let t of bloomRT)t.setSize(max(1,w>>2),max(1,h>>2))
   const [a,b]=bloomRT
   postU.blur.value=null
-  pass(a,colorRT,0,1/w,1/h)
+  pass(a,img,0,1/w,1/h)
   pass(b,a,1,1.35/a.width,0);pass(a,b,1,0,1.35/a.height)
   postU.blur.value=a.texture
  }
- pass(null,colorRT,fxOn?2:3)
+ pass(null,img,fxOn?2:3)
+ drawCams(q)
 }
 function syncWorld(){
  $('weather').value=world
@@ -5060,7 +5204,7 @@ $('tankReset').onclick=()=>{
  record();setTank(380,600);fill=1;$('fill').selectedIndex=0;invalidate(false);reset();refresh();syncTank()
  toast('Tanks reset to 2 × 300 L at 380 bar, full')
 }
-$('wide').onclick=()=>cameraMode(mode===8?0:8)
+$('wide').onclick=()=>viewMode(mode===8?0:8)
 $('detach').onclick=()=>{
  if(world==='ramp'&&manual&&live.release<0&&live.alt>34&&live.speed<.8)live.release=live.time
 }
@@ -5136,6 +5280,7 @@ function groundAt(e){
  return ray.ray.intersectPlane(new T.Plane(up,0),new V)
 }
 function pickObject(n){
+ if(n>=0&&camOn())camPick(-1)
  objPick=n;props.children.forEach((m,j)=>m.children[0].visible=j===n);sceneDirty=true;listObjects()
  if(n>=0&&$('objPanel').hidden)$('objBtn').click()
 }
@@ -5157,6 +5302,7 @@ function addObject(kind){
  const k=KINDS[kind],q=shownNow(),D=10+(k.drum?k.w:k.d)/2
  record()
  objects.push({kind,x:round((q.pos.x-sin(q.yaw)*D)*10)/10,z:round((q.pos.z-cos(q.yaw)*D)*10)/10,w:k.w,h:k.h,d:k.d})
+ if(camOn())camPick(-1)
  objPick=objects.length-1;invalidate(false);propsChanged()
 }
 function listObjects(){
@@ -5184,7 +5330,680 @@ for(const [id,key,lo,hi,sign] of [['objZ','z',-2000,500,-1],['objX','x',-500,500
   if(o&&e.target.value!==''&&Number.isFinite(v)){record();o[key]=cl(v*sign,sign<0?-hi:lo,sign<0?-lo:hi);if(key==='w'&&KINDS[o.kind].drum)o.d=o.w;invalidate(false);propsChanged()}
   e.target.blur();listObjects()
  }
-// My sequences: named copies of the whole project (keys, obstacles, tanks, charge and scene), kept in this browser.
+// Cameras. They work the way Blender's do: an object in the scene with a place, a rotation and a lens, drawn as a wire pyramid,
+// moved with handles or with G and R, keyed on the timeline and looked through in a frame. One thing is added: a camera can track
+// the car. A camera's values are [x, y, z, rx, ry, rz, lens] on the axes of the compass in the view, which are Blender's: x right,
+// y ahead and z up, in metres from where the car starts (or from the car, for a camera that moves with it), then angles in degrees
+// (XYZ order, so 90, 0, 0 looks level and straight ahead) and the focal length in mm on a 36 mm sensor.
+const CAM_MAX=12,SENSOR=36,FOV=26,rad=pi/180
+const axesB=[new V(1,0,0),new V(0,0,-1),new V(0,1,0)],axTint=[[1,.2,.32],[.49,.8,.05],[.16,.56,1]]
+const layDown=new Quat().setFromAxisAngle(axesB[0],-pi/2),standUp=layDown.clone().conjugate()
+let cams=[],camSel=-1,camMain=0,camView=false,camLock=false,camAuto=true,camTool='move',camZoom=1,camPan=[0,0],camBase=9.3
+let camLook={ratio:16/9,dim:.5,thirds:false},xf=null,grips=[],gripOver='',ptr={x:0,y:0},eatClick=false
+const camOn=()=>camSel>=0&&!!cams[camSel],lit=i=>chosen.has(i)&&!camOn()
+const theCam=()=>cams[camSel]||cams[camMain]
+const eulerQuat=v=>layDown.clone().multiply(new Quat().setFromEuler(new T.Euler(v[3]*rad,v[4]*rad,v[5]*rad,'ZYX')))
+// The same rotation has many sets of angles. Take the one nearest to the angles it had before, so nothing spins between two keys.
+function quatEuler(q,near=[90,0,0]){
+ const e=new T.Euler().setFromQuaternion(standUp.clone().multiply(q),'ZYX'),a=[e.x/rad,e.y/rad,e.z/rad]
+ const close=l=>l.map((x,i)=>x+360*round((near[i]-x)/360)),far=l=>l.reduce((u,x,i)=>u+abs(x-near[i]),0)
+ const [p,q2]=[close(a),close([a[0]+180,180-a[1],a[2]+180])]
+ return far(p)<=far(q2)+1e-6?p:q2
+}
+const camFix=v=>[cl(v[0],-3000,3000),cl(v[1],-3000,3000),cl(v[2],-500,500),cl(v[3],-36000,36000),cl(v[4],-36000,36000),cl(v[5],-36000,36000),cl(v[6],6,600)].map(x=>round(x*1e4)/1e4)
+// Between two keys. Smooth is Blender's automatic curve: it eases out of the first key and into the last, runs on through the keys
+// between them, and never swings past a key.
+function camSlope(k,j,i){
+ if(!j||j===k.length-1)return 0
+ const a=k[j-1],b=k[j],d=k[j+1],s0=(b[1][i]-a[1][i])/(b[0]-a[0]),s1=(d[1][i]-b[1][i])/(d[0]-b[0])
+ if(s0*s1<=0)return 0
+ const m=(d[1][i]-a[1][i])/(d[0]-a[0]),most=3*min(abs(s0),abs(s1))
+ return cl(m,-most,most)
+}
+function camValues(c,f=current){
+ if(c.loose&&c.loose.f===f)return c.loose.v.slice()
+ const k=c.keys,n=k.length
+ if(!n)return c.v.slice()
+ if(f<=k[0][0])return k[0][1].slice()
+ if(f>=k[n-1][0])return k[n-1][1].slice()
+ let j=0;while(k[j+1][0]<=f)j++
+ const [fa,a]=k[j],[fb,b]=k[j+1],L=fb-fa,t=(f-fa)/L
+ if(c.ease==='hold')return a.slice()
+ if(c.ease==='linear')return a.map((x,i)=>x+(b[i]-x)*t)
+ return a.map((x,i)=>{const m0=camSlope(k,j,i)*L,m1=camSlope(k,j+1,i)*L,d=b[i]-x;return x+t*(m0+t*(3*d-2*m0-m1+t*(m0+m1-2*d)))})
+}
+const carSpot=q=>new V(q.pos.x,q.pos.y-COM.y,q.pos.z),turned=a=>new Quat().setFromAxisAngle(up,a)
+const aimAt=(p,at)=>new Quat().setFromRotationMatrix(new T.Matrix4().lookAt(p,at,up))
+// Where a camera is in the world when the car is at q, and the way back from there to its values.
+function camPose(c,q,f=current){
+ const v=camValues(c,f),p=new V(v[0],v[2],-v[1]);let rot=eulerQuat(v)
+ if(c.follow===2){const t=turned(q.yaw);p.applyQuaternion(t);rot.premultiply(t)}
+ if(c.follow)p.add(carSpot(q))
+ p.y=max(.06,p.y)
+ if(c.track)rot=aimAt(p,q.pos)
+ return {p,rot,lens:v[6]}
+}
+function camFrom(c,{p,rot,lens},q,near){
+ p=p.clone();rot=rot.clone();p.y=max(.06,p.y)
+ if(c.follow)p.sub(carSpot(q))
+ if(c.follow===2){const t=turned(-q.yaw);p.applyQuaternion(t);rot.premultiply(t)}
+ return camFix([p.x,-p.z,p.y,...quatEuler(rot,near),lens])
+}
+function camChanged(c){if(c)c.path=null;graphDirty=sceneDirty=true;oldHead=-1}
+// New values go into the key at the playhead (one is made if there is none, unless Auto key is off) or, with no keys, to the camera.
+function camPut(c,v){
+ v=camFix(v);const f=round(current)
+ if(!c.keys.length)c.v=v
+ else if(camAuto){const k=c.keys.find(k=>k[0]===f);if(k)k[1]=v;else{c.keys.push([f,v]);c.keys.sort(byTime)};c.loose=null}
+ else c.loose={f,v}
+ camChanged(c)
+}
+const camStore=(c,o,q=shownNow())=>camPut(c,camFrom(c,o,q,camValues(c).slice(3,6)))
+// What a camera's values are measured from can change (tracking, moving with the car). It stays where it was, at every key.
+function camRebase(c,change){
+ const at=(q,f)=>({q,o:camPose(c,q,f)}),was=c.keys.map(([f])=>at(stateAt(min(f,end)),f)),now=at(shownNow(),current)
+ c.loose=null;change();let near=c.v.slice(3,6)
+ c.keys.forEach((k,i)=>{k[1]=camFrom(c,was[i].o,was[i].q,i?near:k[1].slice(3,6));near=k[1].slice(3,6)})
+ if(!c.keys.length)c.v=camFrom(c,now.o,now.q,near)
+ camChanged(c)
+}
+const camCopy=c=>({...c,v:c.v.slice(),shift:c.shift.slice(),keys:c.keys.map(([f,v])=>[f,v.slice()]),loose:c.loose&&{f:c.loose.f,v:c.loose.v.slice()},path:null})
+const camPack=()=>({cams:cams.map(({name,v,shift,keys,ease,track,follow,hide,dof,stop,focus})=>({name,v,shift,keys,ease,track,follow,hide,dof,stop,focus})),camMain,camLook})
+function camLoad(obj){
+ const vals=v=>Array.isArray(v)&&v.length===7&&v.every(Number.isFinite)?camFix(v):null,num=(x,a,b,d)=>Number.isFinite(x)?cl(x,a,b):d
+ cams=(Array.isArray(obj.cams)?obj.cams:[]).filter(o=>o&&vals(o.v)).slice(0,CAM_MAX).map(o=>{
+  const keys=new Map((Array.isArray(o.keys)?o.keys:[]).filter(k=>Array.isArray(k)&&Number.isInteger(k[0])&&k[0]>0&&k[0]<=1440&&vals(k[1])).map(k=>[k[0],vals(k[1])]))
+  return {name:String(o.name||'Camera').slice(0,24),v:vals(o.v),shift:[0,1].map(i=>num(o.shift?.[i],-2,2,0)),keys:[...keys].sort(byTime),ease:['smooth','linear','hold'].includes(o.ease)?o.ease:'smooth',
+   track:!!o.track,follow:[1,2].includes(o.follow)?o.follow:0,hide:!!o.hide,dof:!!o.dof,stop:num(o.stop,.5,32,2.8),focus:num(o.focus,0,500,0),loose:null,path:null}
+ })
+ const look=obj.camLook||{};camLook={ratio:num(look.ratio,0,4,16/9),dim:num(look.dim,0,1,.5),thirds:!!look.thirds}
+ camMain=cams[obj.camMain]?obj.camMain:0
+ if(!cams[camSel])camSel=-1
+ if(!cams.length)camView=false
+ camList()
+}
+const undoFrom=s=>{undoStack.push(s);if(undoStack.length>70)undoStack.shift();redoStack=[]}
+// Everything that shows the list of cameras: the view menu, the row on the timeline, the tools and the panel.
+function camList(){
+ const sel=$('cam');sel.querySelector('optgroup')?.remove()
+ if(cams.length){
+  const g=document.createElement('optgroup');g.label='Cameras'
+  cams.forEach((c,i)=>{const o=document.createElement('option');o.value='cam:'+i;o.textContent=c.name;g.append(o)});sel.append(g)
+ }
+ const rows=N+(cams.length?1:0)
+ if(+document.documentElement.style.getPropertyValue('--rows')!==rows){document.documentElement.style.setProperty('--rows',rows);if(tw)requestAnimationFrame(resize)}
+ userView();camPanel()
+}
+function camPick(i){
+ if(i===camSel)return
+ camSel=cams[i]?i:-1;gripOver=''
+ if(camOn()&&objPick>=0)pickObject(-1)
+ camPanel();hints();refresh()
+ // Bring its row into the visible part of the list.
+ const t=$('tree'),row=camOn()&&t.children[camSel]
+ if(row){const y=row.offsetTop-t.offsetTop;t.scrollTop=max(min(t.scrollTop,y),y+row.offsetHeight-t.clientHeight)}
+}
+function camPanel(){
+ const on=camOn(),c=cams[camSel],inside=camView&&camSel===camMain
+ $('properties').hidden=on;$('camProps').hidden=!on;$('insName').textContent=on?'Camera Properties':'Thruster Properties'
+ document.body.classList.toggle('camOn',on)
+ $('camToggle').hidden=!cams.length;blink($('camToggle'),camView);$('camLockTool').hidden=!camView
+ for(const id of ['camMove','camTurn']){$(id).hidden=!on||inside;blink($(id),camTool===(id==='camMove'?'move':'turn'))}
+ for(const id of ['camLockTool','camLockBtn']){blink($(id),camLock);$(id).title=camLock?'Dragging in the camera view moves the camera':'Lock camera to view: drag, pan and scroll to move the camera itself'}
+ if(!on)return
+ field($('camName'),c.name);$('camEye').innerHTML=icon(c.hide?'hide':'eye')
+ blink($('camThrough'),inside);$('camThrough').querySelector('span').textContent=inside?'Leave camera':'Look through'
+ for(const [id,v] of [['camTrack',c.track],['camAutoBtn',camAuto],['camThirds',camLook.thirds],['camDof',c.dof]])$(id).setAttribute('aria-checked',!!v)
+ $('camFollow').value=c.follow;$('camEase').value=c.ease
+ $('camRatio').value=[...$('camRatio').options].reduce((b,o)=>abs(o.value-camLook.ratio)<abs(b-camLook.ratio)?o.value:b,99)
+ field($('camDim'),round(camLook.dim*100));$('camLocName').textContent=c.follow?'From car':'Location'
+ $('camLocName').title=c.follow?'Distance from the car in metres: right, ahead and up'+(c.follow===2?', turning with it':''):'Metres from where the car starts: right, ahead and up'
+ for(const id of ['camRX','camRY','camRZ'])$(id).disabled=c.track
+ $('camRotRow').title=c.track?'Track car is aiming this camera':'Degrees. 90, 0, 0 looks level and straight ahead'
+ $('camLens2').hidden=!c.dof;field($('camStop'),c.stop);field($('camFocus'),c.focus||'')
+ sceneDirty=true
+}
+// The numbers in the panel, which change as the timeline plays.
+let camShown=''
+function camFields(q){
+ const c=cams[camSel];if(!c)return
+ const v=camValues(c)
+ if(c.track){const o=camPose(c,q);v.splice(3,3,...quatEuler(o.rot,[90,0,0]))}
+ const here=c.keys.some(k=>k[0]===round(current)),tag=v.map(x=>x.toFixed(2)).join()+c.shift+here+c.keys.length+camLook.ratio+$('camProps').contains(document.activeElement)
+ if(tag===camShown)return
+ camShown=tag
+ ;['camX','camY','camZ'].forEach((id,i)=>field($(id),+v[i].toFixed(2)));['camRX','camRY','camRZ'].forEach((id,i)=>field($(id),+v[i+3].toFixed(1)))
+ field($('camMM'),+v[6].toFixed(1));$('camLens').value=100*Math.log(v[6]/6)/Math.log(100);field($('camAngle'),+(2*Math.atan(SENSOR/2/v[6])/rad).toFixed(1))
+ field($('camSX'),c.shift[0]);field($('camSY'),c.shift[1])
+ $('camUnkey').disabled=!here;$('camKeyBtn').style.color=here?'#ffe1a6':''
+ $('chID').textContent=c.keys.length+(c.keys.length===1?' key':' keys')
+}
+// Adding, copying, removing.
+const camNew=o=>({name:'Camera',v:[0,0,1,90,0,0,35],shift:[0,0],keys:[],ease:'smooth',track:false,follow:0,hide:false,dof:false,stop:2.8,focus:0,loose:null,path:null,...o})
+function camName(base='Camera'){
+ base=base.replace(/\.\d{3}$/,'');let n=0,name=base
+ while(cams.some(c=>c.name===name))name=base+'.'+String(++n).padStart(3,'0')
+ return name
+}
+function camAdd(c,quiet){
+ if(cams.length>=CAM_MAX){toast('There is room for '+CAM_MAX+' cameras');return false}
+ record();c.name=camName(c.name);cams.push(c);if(cams.length===1)camMain=0
+ camSel=-1;camList();camPick(cams.length-1);if(innerWidth<900)$('side').classList.remove('show')
+ if(!quiet)toast('Camera added · Drag its arrows to move it, look through it with '+(innerWidth<900?'the camera button':'L'))
+ return true
+}
+const drawnFrom=q=>new V(q.pos.x,0,q.pos.z)
+// A new camera stands to one side of the car, looking at it. It goes where it can be seen from here: inside the picture, clear of
+// the car and of the compass. If there is no such place, the view backs away a little until there is.
+function camPlace(){
+ const q=shownNow(),off=drawnFrom(q),car0=q.pos.clone().sub(off),high=1.4+max(0,q.pos.y-COM.y),D=5.6
+ const around=camView?0:Math.atan2(camera.position.x,camera.position.z),spotAt=a=>new V(D*sin(around+a),high,D*cos(around+a)).addScaledVector(car0,1).setY(high)
+ let p=null
+ for(let tries=0;!camView&&!p&&tries<4;tries++){
+  if(tries){zoom=min(4,zoom*1.25);positionCamera(q)}
+  camera.updateMatrixWorld()
+  for(const a of [1.25,-1.25,1.6,-1.6,2,-2,2.5,-2.5,.95,-.95,.6,-.6,.3]){
+   const s=spotAt(a),to=car0.clone().sub(s).normalize(),clear=[s,s.clone().addScaledVector(to,1)].every(x=>{
+    const at=toView(x),n=x.clone().project(camera),W=c2w(),H=c2h();if(!at||at[0]<96||at[0]>W-44||at[1]<64||at[1]>H-84||at[0]>W-150&&at[1]<140)return false
+    ray.setFromCamera(n,camera);const h=ray.intersectObject(car,true).find(h=>h.object.isMesh&&h.object.visible&&!h.object.userData.overlay);return !h||h.distance>x.distanceTo(camera.position)})
+   if(clear){p=s;break}
+  }
+ }
+ p=(p||spotAt(1.25)).add(off)
+ camAdd(camNew({v:camFrom(camNew(),{p,rot:aimAt(p,q.pos),lens:35},q)}))
+}
+// The view as it is on screen, as a camera pose.
+const viewPose=(q,lens)=>({p:camera.position.clone().add(drawnFrom(q)),rot:camera.quaternion.clone(),lens})
+function camFromView(){
+ const q=shownNow(),R=camLook.ratio||camera.aspect,lens=camView?camPose(cams[camMain],q).lens:SENSOR/2*min(1,R)/(Math.tan(FOV/2*rad)*min(R,camera.aspect))
+ if(camAdd(camNew({v:camFrom(camNew(),viewPose(q,lens),q)}),true)){camMain=camSel;camThrough(true);toast('Camera added at this view')}
+}
+function camAlign(){
+ const c=theCam();if(!c){camFromView();return}
+ if(camView&&c===cams[camMain]){toast('You are already looking through this camera');return}
+ const q=shownNow();if(playing&&c.keys.length)pause()
+ record();camStore(c,viewPose(q,camValues(c)[6]),q);camMain=cams.indexOf(c);camSel=camMain;camThrough(true);refresh();toast(c.name+' moved to this view')
+}
+function camDuplicate(){
+ const c=cams[camSel];if(!c)return false
+ return camAdd({...camCopy(c),name:c.name,loose:null},true)
+}
+function camRemove(i=camSel){
+ const c=cams[i];if(!c)return
+ record();cams.splice(i,1);if(camView&&i===camMain)camView=false
+ camMain=cl(camMain>i?camMain-1:camMain,0,max(0,cams.length-1))
+ camSel=-1;camList();hints();refresh();toast(c.name+' removed · Undo brings it back')
+}
+function camHide(i){const c=cams[i];if(!c)return;record();c.hide=!c.hide;if(c.hide&&camSel===i)camPick(-1);camPanel();refresh()}
+// Keys.
+function camKey(f=round(current),c=cams[camSel]){
+ if(!c)return
+ record();const v=f===round(current)?camValues(c):camValues(c,f),k=c.keys.find(k=>k[0]===f)
+ if(k)k[1]=camFix(v);else{c.keys.push([f,camFix(v)]);c.keys.sort(byTime)}
+ c.loose=null;camChanged(c);display();toast(c.name+' key set at '+when(f))
+}
+function camUnkey(f=round(current),c=cams[camSel]){
+ const k=c?.keys.find(k=>k[0]===f);if(!k)return
+ record();if(c.keys.length===1)c.v=k[1]
+ c.keys=c.keys.filter(o=>o!==k);c.loose=null;camChanged(c);display()
+}
+// Looking through a camera. The frame sits inside the view with its surroundings dimmed, as in Blender.
+function camThrough(on){
+ if(on&&!cams.length)return
+ camView=on;camZoom=1;camPan=[0,0];gripOver=''
+ userView();camPanel();sceneDirty=true
+}
+function camEnter(){if(camView){camThrough(false);return}if(camOn())camMain=camSel;camThrough(true)}
+// Turning the view leaves the camera, carrying on from where it stood.
+function camLeave(orbit){
+ if(!camView)return
+ camView=false
+ if(orbit){
+  const q=shown,d=camera.position.clone().sub(new V(0,q.pos.y,0)),L=d.length()||1
+  mode=0;angle=Math.atan2(d.x,d.z)-(manual?q.yaw:0);elev=cl(Math.asin(d.y/L),-.042,1.57);zoom=cl(L/camBase,.39,4);panX=panY=0
+  toast('Left the camera view · Lock camera to view to steer it by dragging')
+ }
+ userView();camPanel()
+}
+const viewMode=i=>{camLeave();cameraMode(i)}
+function camBox(){
+ const W=$('stage').clientWidth||1,H=$('stage').clientHeight||1,R=camLook.ratio
+ if(!R)return {W,H,R:W/H,w:W*camZoom,h:H*camZoom,x:W/2+camPan[0]*W,y:H/2+camPan[1]*H,fill:true}
+ const w=min(W*.95,H*.92*R)*camZoom
+ return {W,H,R,w,h:w/R,x:W/2+camPan[0]*W,y:H/2+camPan[1]*H}
+}
+function lookThrough(q){
+ const c=cams[camMain],o=camPose(c,q),B=camBox(),half=SENSOR/2/o.lens*min(1,B.R),S=B.w/2/half,k=SENSOR/o.lens*S
+ const dist=max(.5,o.p.distanceTo(q.pos)),dx=B.W/2-B.x+c.shift[0]*k,dy=B.H/2-B.y-c.shift[1]*k
+ camera.position.copy(o.p).sub(drawnFrom(q));camera.quaternion.copy(o.rot)
+ camera.fov=2*Math.atan(B.H/2/S)/rad;camera.near=cl(dist*.01,.03,.5)
+ if(abs(dx)+abs(dy)>.01)camera.setViewOffset(B.W,B.H,dx,dy,B.W,B.H);else{camera.view=null;camera.aspect=B.W/B.H;camera.updateProjectionMatrix()}
+ scene.fog.density=world==='ramp'?.004:.022*min(1,10/dist)
+ const F=$('camFrame').style;F.width=B.w+'px';F.height=B.h+'px';F.left=B.x-B.w/2+'px';F.top=B.y-B.h/2+'px'
+}
+// Called at the end of every camera update: the picture is either the orbit view, already set, or a camera's.
+function camUpdate(q){
+ for(const c of cams)if(c.loose&&(playing||c.loose.f!==round(current)))c.loose=null
+ const on=camView&&!!cams[camMain],F=$('camFrame')
+ if(on)lookThrough(q)
+ else if(camera.fov!==FOV||camera.view){camera.fov=FOV;camera.view=null;camera.updateProjectionMatrix()}
+ F.hidden=!on||!camLook.ratio&&!camLook.thirds;$('stage').classList.toggle('inCam',on)
+ if(on){
+  F.classList.toggle('fill',!camLook.ratio);F.classList.toggle('thirds',camLook.thirds);F.classList.toggle('sel',camSel===camMain);F.style.setProperty('--dim',camLook.dim)
+  const c=cams[camMain],text=c.name+'  ·  '+ +camValues(c)[6].toFixed(1)+' mm'+(c.track?'  ·  tracking':'')
+  if($('camLabel').textContent!==text)$('camLabel').textContent=text
+ }
+ camera.updateMatrixWorld();axes();camFields(q)
+}
+// Steering the camera from inside (Lock camera to view): dragging turns it around the car, panning slides it, scrolling moves it in
+// and out along its line of sight.
+let camSteer=0
+function camSteerBy(dx,dy,what){
+ const c=cams[camMain],q=shownNow();if(!c)return
+ if(!camSteer){if(playing&&c.keys.length)pause();undoFrom(snap())}
+ clearTimeout(camSteer);camSteer=setTimeout(()=>{camSteer=0;display()},450)
+ const o=camPose(c,q),ahead=new V(0,0,-1).applyQuaternion(o.rot),right=new V(1,0,0).applyQuaternion(o.rot),top=new V(0,1,0).applyQuaternion(o.rot)
+ const reach=cl(c.track?o.p.distanceTo(q.pos):q.pos.clone().sub(o.p).dot(ahead)||5,1,200)
+ if(what==='orbit'){
+  const hub=c.track?q.pos.clone():o.p.clone().addScaledVector(ahead,reach),yaw=turned(-dx*.006)
+  // Stop short of straight up and straight down, where left and right would swap.
+  const e=Math.asin(cl(-ahead.y,-1,1)),lean=new Quat().setFromAxisAngle(right,-(cl(e+dy*.006,-1.54,1.54)-e)),turn=yaw.multiply(lean)
+  o.p.sub(hub).applyQuaternion(turn).add(hub);o.rot.premultiply(turn)
+ }else if(what==='pan'){const m=2*reach*Math.tan(camera.fov/2*rad)/c2h();o.p.addScaledVector(right,-dx*m).addScaledVector(top,dy*m)}
+ else{const go=reach*(1-Math.exp(.0011*dy));o.p.addScaledVector(ahead,c.track?min(go,reach-.6):go)}
+ camStore(c,o,q)
+}
+const c2h=()=>$('stage').clientHeight||1
+// Moving and turning, with the handles or with G and R. The keys work as in Blender: X, Y or Z holds the change to one axis (twice for
+// the camera's own axis), Shift with one of them leaves that axis out, a typed number sets the amount, Ctrl steps and Shift is fine.
+function xfBegin(kind,o={}){
+ const c=cams[camSel];if(!c||xf)return false
+ if(kind==='turn'&&c.track){toast('Track car is aiming this camera. Turn it off to rotate it by hand.');return false}
+ if(playing&&c.keys.length)pause()
+ const q=shownNow(),pose=camPose(c,q),off=drawnFrom(q),inside=camView&&camSel===camMain,box=$('stage').getBoundingClientRect()
+ camera.updateMatrixWorld()
+ const at=pose.p.clone().sub(off),back=new V().setFromMatrixColumn(camera.matrixWorld,2)
+ const depth=inside?cl(pose.p.distanceTo(q.pos),1,60):max(.2,camera.position.clone().sub(at).dot(back)),B=inside&&camBox()
+ const px=inside?[B.x,B.y]:toView(at)||[box.width/2,box.height/2]
+ xf={kind,c,q,pose,at,inside,axis:null,plane:false,own:false,ball:false,typed:'',drag:null,before:snap(),old:camCopy(c),moved:!o.drag&&!!o.now,
+  sx:ptr.x-box.left,sy:ptr.y-box.top,x:ptr.x-box.left,y:ptr.y-box.top,lx:ptr.x,ly:ptr.y,px,wpp:2*depth*Math.tan(camera.fov/2*rad)/box.height,W:box.width,H:box.height,
+  unView:new T.Matrix4().multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse),eye:camera.position.clone(),angle:0,
+  right:new V().setFromMatrixColumn(camera.matrixWorld,0),top:new V().setFromMatrixColumn(camera.matrixWorld,1),back,step:false,...o}
+ xfShow();sceneDirty=true;return true
+}
+const xfAxis=i=>xf.own?[new V(1,0,0),new V(0,1,0),new V(0,0,1)][i].applyQuaternion(xf.pose.rot):axesB[i].clone()
+const xfRay=(x,y)=>new V(x/xf.W*2-1,1-y/xf.H*2,.5).applyMatrix4(xf.unView).sub(xf.eye).normalize()
+const xfHit=(x,y,n)=>{const D=xfRay(x,y),k=D.dot(n);return abs(k)<.05?null:xf.eye.clone().addScaledVector(D,xf.at.clone().sub(xf.eye).dot(n)/k)}
+function xfMove(e){
+ const k=e.shiftKey?.1:1
+ if(!xf.moved){if(Math.hypot(e.clientX-xf.lx,e.clientY-xf.ly)<(xf.drag===null?1:3))return;xf.moved=true}
+ const a0=Math.atan2(xf.px[1]-xf.y,xf.x-xf.px[0])
+ xf.x+=(e.clientX-xf.lx)*k;xf.y+=(e.clientY-xf.ly)*k;xf.lx=e.clientX;xf.ly=e.clientY;xf.step=e.ctrlKey||e.metaKey
+ const da=Math.atan2(xf.px[1]-xf.y,xf.x-xf.px[0])-a0;xf.angle+=Math.atan2(sin(da),cos(da))
+ xfApply()
+}
+function xfApply(){
+ const {c,pose,axis,plane,typed}=xf,num=typed&&Number.isFinite(+typed)?+typed:null,dx=xf.x-xf.sx,dy=xf.y-xf.sy
+ Object.assign(c,camCopy(xf.old))
+ const free=xf.right.clone().multiplyScalar(dx*xf.wpp).addScaledVector(xf.top,-dy*xf.wpp)
+ if(xf.kind==='move'){
+  let d=new V,A=axis===null?null:xfAxis(axis)
+  if(num!==null)d=(A&&!plane?A:axesB[plane&&axis===0?1:0].clone()).multiplyScalar(num)
+  else if(!A)d=free
+  else if(!plane){
+   // The point of the axis nearest to the line under the pointer; when the axis points at the viewer, up and down on screen.
+   const near=(x,y)=>{const D=xfRay(x,y),w=xf.eye.clone().sub(xf.at),k=A.dot(D);return (w.dot(A)-w.dot(D)*k)/max(.02,1-k*k)},v=A.dot(xf.back)
+   const t=abs(v)>.985?-dy*xf.wpp*(v>0?-1:1):xf.inside?free.dot(A)/max(.1,1-v*v):near(xf.x,xf.y)-near(xf.sx,xf.sy)
+   d=A.multiplyScalar(cl(t,-400,400))
+  }else{
+   const a=xf.inside?null:xfHit(xf.sx,xf.sy,A),b=a&&xfHit(xf.x,xf.y,A)
+   d=b?b.sub(a):free.addScaledVector(A,-free.dot(A));if(d.length()>400)d.setLength(400)
+  }
+  if(xf.step&&num===null){if(A&&!plane){const l=d.dot(xfAxis(axis));d=xfAxis(axis).multiplyScalar(round(l*2)/2)}else for(const k of ['x','y','z'])d[k]=round(d[k]*2)/2}
+  camStore(c,{p:pose.p.clone().add(d),rot:pose.rot,lens:pose.lens},xf.q);xf.by=d
+ }else if(xf.ball&&num===null){
+  const k=xf.inside?-.0022:.008
+  camStore(c,{p:pose.p,rot:new Quat().setFromAxisAngle(xf.inside?up:xf.top,dx*k).multiply(new Quat().setFromAxisAngle(xf.right,dy*k)).multiply(pose.rot),lens:pose.lens},xf.q);xf.by=0
+ }else{
+  const A=axis===null?xf.back.clone():xfAxis(axis);let a=xf.angle*(axis===null||A.dot(xf.back)>=0?1:-1)
+  if(xf.ring){
+   // On a ring: the angle swept in its own plane, or along its edge when it is seen from the side.
+   if(abs(A.dot(xf.back))>.3){const u=xfHit(xf.sx,xf.sy,A),w=xfHit(xf.x,xf.y,A);if(u&&w){u.sub(xf.at);w.sub(xf.at);const t=Math.atan2(u.clone().cross(w).dot(A),u.dot(w));xf.turns=(xf.turns??0)+Math.atan2(sin(t-(xf.turns??0)),cos(t-(xf.turns??0)));a=xf.turns}}
+   else a=(dx*xf.ring[0]+dy*xf.ring[1])/xf.ring[2]
+  }
+  if(num!==null)a=num*rad
+  else if(xf.step)a=round(a/rad/5)*5*rad
+  const near=camValues(c).slice(3,6)
+  camPut(c,camFrom(c,{p:pose.p,rot:new Quat().setFromAxisAngle(A,a).multiply(pose.rot),lens:pose.lens},xf.q,near));xf.by=a
+ }
+ xfShow()
+}
+function xfShow(){
+ const el=$('xfInfo');el.hidden=!xf;if(!xf)return
+ const z0=x=>abs(x)<.005?0:x,{kind,axis,plane,own,by,typed}=xf,l=axis===null?'':'XYZ'[axis],set=own?'camera':'global'
+ const where=axis===null?'':plane?'  ·  '+set+' '+'XYZ'.replace(l,'')+' plane':'  ·  '+set+' '+l,n=(x,u,k=2)=>(typed?typed+' = ':'')+x.toFixed(k)+u
+ let what
+ if(kind==='move'){const d=by||new V;what='Move  '+(axis!==null&&!plane?n(d.dot(xfAxis(axis)),' m'):'X '+z0(d.x).toFixed(2)+'  Y '+z0(-d.z).toFixed(2)+'  Z '+z0(d.y).toFixed(2)+' m')}
+ else what=xf.ball?'Rotate freely':'Rotate  '+n((by||0)/rad,'°',1)
+ el.firstChild.textContent=what+where
+ el.lastChild.textContent=xf.drag===null?'X Y Z axis  ·  Click or Enter keeps it  ·  Esc cancels':'Shift fine  ·  Ctrl steps  ·  Esc cancels'
+}
+function xfEnd(keep){
+ const x=xf;if(!x)return
+ xf=null;xfShow()
+ if(!keep||!x.moved&&!x.typed)Object.assign(x.c,camCopy(x.old));else undoFrom(x.before)
+ if(x.fresh&&!keep){undo();redoStack=[]}
+ camChanged(x.c);camPanel();display()
+}
+function xfKey(e){
+ const k=e.code,at=['KeyX','KeyY','KeyZ'].indexOf(k)
+ e.preventDefault()
+ if(k==='Escape'){xfEnd(false);pts.clear();tap=null;return}
+ if(k==='Enter'||k==='NumpadEnter'||k==='Space'){xfEnd(true);return}
+ if(e.repeat&&k!=='Backspace')return
+ if(at>=0&&!xf.ring&&!e.ctrlKey&&!e.metaKey){
+  const plane=e.shiftKey&&xf.kind==='move'
+  if(xf.axis===at&&xf.plane===plane){if(xf.own){xf.axis=null;xf.own=false}else xf.own=true}
+  else{xf.axis=at;xf.plane=plane;xf.own=false}
+  xf.ball=false
+ }else if(k==='KeyR'&&xf.drag===null){if(xf.kind==='turn'){xf.ball=!xf.ball;xf.axis=null}else{xfEnd(false);ptr.now=true;xfBegin('turn');return}}
+ else if(k==='KeyG'&&xf.drag===null){if(xf.kind==='turn'){xfEnd(false);xfBegin('move');return}}
+ else if(k==='Backspace')xf.typed=xf.typed.slice(0,-1)
+ else if(e.key==='-')xf.typed=xf.typed[0]==='-'?xf.typed.slice(1):'-'+xf.typed
+ else if(/^[0-9]$/.test(e.key)||'.,'.includes(e.key)&&!xf.typed.includes('.'))xf.typed+=e.key===','?'.':e.key
+ else return
+ xfApply()
+}
+window.addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY};if(xf&&xf.drag===null){e.stopPropagation();xfMove(e)}},true)
+window.addEventListener('pointerdown',e=>{
+ eatClick=false;ptr={x:e.clientX,y:e.clientY}
+ if(xf&&xf.drag===null){e.preventDefault();e.stopPropagation();eatClick=true;if(e.pointerType==='touch')xfMove(e);xfEnd(e.button===0)}
+},true)
+window.addEventListener('click',e=>{if(eatClick){eatClick=false;e.preventDefault();e.stopPropagation()}},true)
+window.addEventListener('contextmenu',e=>{if(xf||eatClick)e.preventDefault()},true)
+// Shortcuts. Returns true when the key was for the cameras. G and R keep their driving jobs in Drive.
+function camKeys(e){
+ const k=e.code,cmd=e.ctrlKey||e.metaKey
+ if(xf){xfKey(e);return true}
+ if(k==='Numpad0'){e.preventDefault();if(cmd&&e.altKey)camAlign();else if(cmd){if(camOn()){camMain=camSel;userView();camPanel();sceneDirty=true}}else camEnter();return true}
+ if(cmd)return false
+ if(k==='KeyL'&&!e.altKey&&!e.shiftKey){if(!e.repeat){if(cams.length)camEnter();else toast('Add a camera first: Camera in the bar above the view, or Shift A')}return true}
+ if(k==='KeyA'&&e.shiftKey&&!manual){addMenu();return true}
+ if(!camOn())return false
+ if(k==='KeyI'){if(e.altKey)camUnkey();else if(!e.repeat)camKey();e.preventDefault();return true}
+ if(e.altKey)return false
+ if(k==='Delete'||k==='Backspace'){e.preventDefault();if(!e.repeat)camRemove();return true}
+ if(manual)return false
+ if(k==='KeyG'||k==='KeyR'){if(!e.repeat)xfBegin(k==='KeyG'?'move':'turn');return true}
+ if(k==='KeyD'&&e.shiftKey){if(!e.repeat&&camDuplicate()){xfBegin('move');if(xf)xf.fresh=true}return true}
+ return false
+}
+// The picture of the cameras is drawn last, straight onto the finished image, so bloom and grading leave it alone. The wires hide
+// behind the car and the obstacles; the handles are always on top.
+const inkScene=new T.Scene,ink=[true,false].map((depthTest,i)=>{
+ const g=new T.BufferGeometry;g.boundingSphere=new T.Sphere(new V,1e9)
+ const m=mesh(inkScene,g,new T.RawShaderMaterial({transparent:true,depthTest,depthWrite:false,side:T.DoubleSide,
+  vertexShader:'attribute vec4 position,tint;varying vec4 c;void main(){c=tint;gl_Position=position;}',
+  fragmentShader:'precision mediump float;varying vec4 c;void main(){gl_FragColor=c;}'}))
+ m.frustumCulled=false;m.renderOrder=i;return {m,g,p:[],t:[]}
+})
+const inkVP=new T.Matrix4,inkV=new T.Vector4;let inkW=1,inkH=1
+const clip=p=>{inkV.set(p.x,p.y,p.z,1).applyMatrix4(inkVP);return [inkV.x,inkV.y,inkV.z,inkV.w]}
+const flatOf=a=>[(a[0]/a[3]+1)*inkW/2,(1-a[1]/a[3])*inkH/2]
+// Where a point of the drawn scene is on the screen, in pixels of the view, or null if it is behind the viewer.
+function toView(p){inkVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);inkW=c2w();inkH=c2h();const a=clip(p);return a[3]<camera.near?null:flatOf(a)}
+const c2w=()=>$('stage').clientWidth||1
+function inkLine(a,b,col,wide=1.6,top=0){
+ let A=clip(a),B=clip(b);const n=camera.near*1.02
+ if(A[3]<n&&B[3]<n)return null
+ const cut=(P,Q)=>{const t=(n-P[3])/(Q[3]-P[3]);return P.map((x,i)=>x+(Q[i]-x)*t)}
+ if(A[3]<n)A=cut(A,B);else if(B[3]<n)B=cut(B,A)
+ const s=flatOf(A),e=flatOf(B),dx=e[0]-s[0],dy=e[1]-s[1],L=Math.hypot(dx,dy)||1,ux=dx/L*wide/2,uy=dy/L*wide/2
+ const at=(P,sx,sy)=>[P[0]+sx*2/inkW*P[3],P[1]-sy*2/inkH*P[3],P[2],P[3]]
+ const q=[at(A,-uy-ux*.6,ux-uy*.6),at(A,uy-ux*.6,-ux-uy*.6),at(B,uy+ux*.6,-ux+uy*.6),at(B,-uy+ux*.6,ux+uy*.6)],k=ink[top]
+ for(const i of [0,1,2,0,2,3]){k.p.push(...q[i]);k.t.push(...col)}
+ return [...s,...e]
+}
+function inkFace(points,col,top=0){
+ const c=points.map(clip),k=ink[top];if(c.some(p=>p[3]<camera.near))return
+ for(let i=2;i<c.length;i++)for(const j of [0,i-1,i]){k.p.push(...c[j]);k.t.push(...col)}
+}
+// A flat shape given in pixels around a point.
+function inkSpot(at,shape,col){
+ const a=clip(at);if(a[3]<camera.near)return
+ const c=shape.map(([x,y])=>[a[0]+x*2/inkW*a[3],a[1]-y*2/inkH*a[3],a[2],a[3]]),k=ink[1]
+ for(let i=2;i<c.length;i++)for(const j of [0,i-1,i]){k.p.push(...c[j]);k.t.push(...col)}
+}
+const ringPts=n=>Array.from({length:n},(_,i)=>[cos(2*pi*i/n),sin(2*pi*i/n)])
+function camWire(c,i,o,off){
+ const sel=i===camSel,at=o.p.clone().sub(off),R=camLook.ratio||camera.aspect,w=R>=1?.5:.5*R,h=w/R,deep=o.lens/SENSOR
+ const far=max(.1,camera.position.distanceTo(at)),wpp=2*far*Math.tan(camera.fov/2*rad)/inkH
+ const k=min(1,1.9/deep)*max(1,44*wpp),[sx,sy]=c.shift,P=(x,y,z)=>new V(x*k,y*k,z*k).applyQuaternion(o.rot).add(at)
+ const A=[P(sx-w,sy+h,-deep),P(sx+w,sy+h,-deep),P(sx+w,sy-h,-deep),P(sx-w,sy-h,-deep)],u=min(w,.5)*.62,t=[P(sx-u,sy+h+.05,-deep),P(sx+u,sy+h+.05,-deep),P(sx,sy+h+.05+u*.95,-deep)]
+ const col=sel?[1,.63,.16,1]:world==='grid'?[.06,.07,.09,1]:[.78,.84,.9,1],wide=sel?2.2:1.6,segs=[]
+ const line=(a,b)=>{const s=inkLine(a,b,col,wide);if(s)segs.push(s)}
+ A.forEach((a,j)=>{line(at,a);line(a,A[(j+1)%4])});t.forEach((a,j)=>line(a,t[(j+1)%3]))
+ if(i===camMain)inkFace(t,col)
+ inkFace(A,[...col.slice(0,3),sel?.1:.05])
+ const face=A.map(toFlat);c.seen={segs,face:face.every(Boolean)?face:null,far}
+ if(!sel)return
+ if(c.track){
+  // Blender's dashed line from an object to what it tracks.
+  const to=shown.pos.clone().sub(off),a=toFlat(at),b=toFlat(to),n=a&&b?cl(round(Math.hypot(a[0]-b[0],a[1]-b[1])/11),2,160):40
+  for(let j=0;j<n;j++)inkLine(at.clone().lerp(to,j/n),at.clone().lerp(to,(j+.55)/n),[.36,.68,1,1],1.5,1)
+ }
+ if(c.keys.length>1){
+  const f0=c.keys[0][0],f1=c.keys[c.keys.length-1][0],n=min(160,f1-f0),way=c.path??=Array.from({length:n+1},(_,j)=>camValues(c,f0+(f1-f0)*j/n)),place=v=>{const p=new V(v[0],v[2],-v[1]);if(c.follow===2)p.applyQuaternion(turned(shown.yaw));if(c.follow)p.add(carSpot(shown));p.y=max(.06,p.y);return p.sub(off)}
+  const ps=way.map(place);for(let j=0;j<n;j++)inkLine(ps[j],ps[j+1],[1,.72,.3,.75],1.4)
+  for(const [,v] of c.keys)inkSpot(place(v),[[0,-4.5],[4.5,0],[0,4.5],[-4.5,0]],[1,.72,.26,1])
+ }
+}
+const toFlat=p=>{const a=clip(p);return a[3]<camera.near?null:flatOf(a)}
+// The handles: arrows and squares to move, rings to turn. Each one leaves a test for the pointer in `grips`.
+function camHandles(c,o,off){
+ const at=o.p.clone().sub(off),mid=toFlat(at);if(!mid)return
+ const depth=camera.position.clone().sub(at).dot(new V().setFromMatrixColumn(camera.matrixWorld,2)),L=86*2*depth*Math.tan(camera.fov/2*rad)/inkH
+ const look=camera.position.clone().sub(at).normalize(),toSeg=(s,x,y)=>{const dx=s[2]-s[0],dy=s[3]-s[1],t=cl(((x-s[0])*dx+(y-s[1])*dy)/(dx*dx+dy*dy||1));return Math.hypot(x-s[0]-t*dx,y-s[1]-t*dy)}
+ const tint=(i,id,a=1)=>gripOver===id?[1,.95,.6,a]:[...axTint[i],a]
+ if(camTool==='move'){
+  axesB.forEach((A,i)=>{
+   const v=abs(A.dot(look)),a=cl((.985-v)/.05);if(a<=.05)return
+   const s=inkLine(at.clone().addScaledVector(A,L*.2),at.clone().addScaledVector(A,L*.84),tint(i,'a'+i,a),2.6,1),tip=toFlat(at.clone().addScaledVector(A,L)),base=at.clone().addScaledVector(A,L*.82),b=toFlat(base)
+   if(!s||!tip||!b)return
+   const dx=tip[0]-b[0],dy=tip[1]-b[1],l=Math.hypot(dx,dy)||1,n=[-dy/l*6.2,dx/l*6.2],len=max(l,5)/l
+   inkSpot(base,[[n[0],n[1]],[dx*len,dy*len],[-n[0],-n[1]]],tint(i,'a'+i,a))
+   inkSpot(base,ringPts(16).map(([x,y])=>[x*6.2,y*6.2*max(.12,v)]).map(([x,y])=>{const c=n[0]/6.2,q=n[1]/6.2;return [x*c-y*q,x*q+y*c]}),tint(i,'a'+i,a))
+   const whole=[s[0],s[1],tip[0],tip[1]];grips.push({id:'a'+i,axis:i,far:(x,y)=>toSeg(whole,x,y)})
+  })
+  axesB.forEach((N0,i)=>{
+   const a=cl((abs(N0.dot(look))-.12)/.1);if(a<=.05)return
+   const [U,W]=axesB.filter((_,j)=>j!==i),pt=(u,w)=>at.clone().addScaledVector(U,L*u).addScaledVector(W,L*w),sq=[pt(.32,.32),pt(.5,.32),pt(.5,.5),pt(.32,.5)],f=sq.map(toFlat);if(!f.every(Boolean))return
+   inkFace(sq,tint(i,'p'+i,a*.55),1);sq.forEach((p,j)=>inkLine(p,sq[(j+1)%4],tint(i,'p'+i,a),1.4,1))
+   grips.push({id:'p'+i,axis:i,plane:true,far:(x,y)=>within(f,x,y)?0:min(...f.map((p,j)=>toSeg([...p,...f[(j+1)%4]],x,y)))+3})
+  })
+  const over=gripOver==='free',C=ringPts(28).map(([x,y])=>[x*9,y*9]);inkSpot(at,C,[1,1,1,over?.55:.16])
+  C.forEach(([x,y],j)=>{const [x1,y1]=C[(j+1)%28],m=.86;inkSpot(at,[[x,y],[x1,y1],[x1*m,y1*m],[x*m,y*m]],[1,1,1,.95])})
+  grips.push({id:'free',axis:null,far:(x,y)=>max(0,Math.hypot(x-mid[0],y-mid[1])-10)})
+ }else if(!c.track){
+  axesB.forEach((A,i)=>{
+   const [U,W]=axesB.filter((_,j)=>j!==i),n=72,pts=Array.from({length:n+1},(_,j)=>U.clone().multiplyScalar(cos(2*pi*j/n)).addScaledVector(W,sin(2*pi*j/n))),segs=[]
+   for(let j=0;j<n;j++){if(pts[j].dot(look)<-.03&&pts[j+1].dot(look)<-.03)continue;const s=inkLine(at.clone().addScaledVector(pts[j],L*.86),at.clone().addScaledVector(pts[j+1],L*.86),tint(i,'r'+i),2.6,1);if(s)segs.push(s)}
+   grips.push({id:'r'+i,axis:i,ring:true,far:(x,y)=>segs.reduce((m,s)=>min(m,toSeg(s,x,y)),1e9),near:(x,y)=>{
+    // The way along the ring on screen where it was picked up, and its radius in pixels.
+    let b=1e9,s=null;for(const g of segs){const d=toSeg(g,x,y);if(d<b){b=d;s=g}}
+    const j=pts.reduce((m,p,j)=>{const f=toFlat(at.clone().addScaledVector(p,L*.86));if(!f||p.dot(look)<-.03)return m;const d=Math.hypot(f[0]-x,f[1]-y);return d<m[1]?[j,d]:m},[0,1e9])[0]
+    const P=pts[j],D=A.clone().cross(P),q0=toFlat(at.clone().addScaledVector(P,L*.86)),q1=toFlat(at.clone().addScaledVector(P,L*.86).addScaledVector(D,L*.05)),l=Math.hypot(q1[0]-q0[0],q1[1]-q0[1])||1
+    return [(q1[0]-q0[0])/l,(q1[1]-q0[1])/l,max(20,l/.05*.86)]}})
+  })
+  const over=gripOver==='view',C=ringPts(64).map(([x,y])=>[x*97,y*97]);C.forEach(([x,y],j)=>{const [x1,y1]=C[(j+1)%64],m=.977;inkSpot(at,[[x,y],[x1,y1],[x1*m,y1*m],[x*m,y*m]],over?[1,.95,.6,1]:[1,1,1,.9])})
+  grips.push({id:'view',axis:null,ringless:true,far:(x,y)=>abs(Math.hypot(x-mid[0],y-mid[1])-96)})
+ }
+}
+const within=(f,x,y)=>{let s=0;for(let j=0;j<f.length;j++){const [a,b]=f[j],[c,d]=f[(j+1)%f.length],k=(c-a)*(y-b)-(d-b)*(x-a);if(k*s<0)return false;if(k)s=k}return true}
+function drawCams(q){
+ grips=[];for(const c of cams)c.seen=null
+ if(!cams.length)return
+ inkVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);inkW=c2w();inkH=c2h()
+ for(const k of ink){k.p.length=0;k.t.length=0}
+ const off=drawnFrom(q)
+ // Through a camera, the others are left out while things move, for a clean picture.
+ if(!(camView&&(playing||manual)))cams.forEach((c,i)=>{
+  if(c.hide||camView&&i===camMain)return
+  const o=camPose(c,q);if(!camView||o.p.clone().sub(off).distanceTo(camera.position)>.35)camWire(c,i,o,off)
+ })
+ const c=cams[camSel]
+ if(c&&!c.hide){
+  if(xf){
+   // While an axis is held, a line shows it.
+   if(xf.axis!==null)for(const i of [0,1,2])if(xf.plane?i!==xf.axis:i===xf.axis){const A=xfAxis(i);inkLine(xf.at.clone().addScaledVector(A,-300),xf.at.clone().addScaledVector(A,300),[...axTint[i],.85],1.5,1)}
+  }else if(!(camView&&camSel===camMain))camHandles(c,camPose(c,q),off)
+ }
+ if(!ink.some(k=>k.p.length))return
+ for(const k of ink){
+  const n=k.p.length/4,old=k.g.getAttribute('position')
+  if(!old||old.count<n){k.g.dispose();for(const a of ['position','tint'])k.g.setAttribute(a,new T.BufferAttribute(new Float32Array(max(n*2,1200)*4),4).setUsage(T.DynamicDrawUsage))}
+  for(const [a,l] of [['position',k.p],['tint',k.t]]){const b=k.g.getAttribute(a);b.array.set(l);b.needsUpdate=true}
+  k.g.setDrawRange(0,n);k.m.visible=n>0
+ }
+ const auto=r.autoClear,back=scene.background,hidden=[]
+ r.autoClear=false;r.setRenderTarget(null)
+ if(ink[0].p.length){
+  scene.traverse(o=>{if(o.visible&&o.material&&(o.isSprite||[].concat(o.material).every(m=>m.transparent||!m.depthWrite)))hidden.push(o)})
+  for(const o of hidden)o.visible=false
+  scene.background=null;scene.overrideMaterial=depthOnly;r.clearDepth();r.render(scene,camera);scene.overrideMaterial=null;scene.background=back
+  for(const o of hidden)o.visible=true
+ }
+ r.render(inkScene,orth);r.autoClear=auto
+}
+// The pointer.
+const spot=e=>{const b=c.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+function gripAt(e){
+ const [x,y]=spot(e),reach=e.pointerType==='touch'?20:8;let best=null,d=reach
+ for(const g of grips){const f=g.far(x,y);if(f<d||f===d&&!best){d=f;best=g}}
+ return best
+}
+// The camera under the pointer, unless something solid is in front of it.
+function camAt(e){
+ const [x,y]=spot(e),reach=e.pointerType==='touch'?16:7;let best=-1,near=1e9
+ cams.forEach((c,i)=>{
+  if(!c.seen)return
+  const d=c.seen.segs.reduce((m,s)=>{const dx=s[2]-s[0],dy=s[3]-s[1],t=cl(((x-s[0])*dx+(y-s[1])*dy)/(dx*dx+dy*dy||1));return min(m,Math.hypot(x-s[0]-t*dx,y-s[1]-t*dy))},1e9)
+  if((d<=reach||c.seen.face&&within(c.seen.face,x,y))&&c.seen.far<near){near=c.seen.far;best=i}
+ })
+ if(best>=0){
+  ray.setFromCamera(new T.Vector2(x/c.clientWidth*2-1,1-y/c.clientHeight*2),camera)
+  const wall=[...ray.intersectObject(car,true).filter(h=>h.object.isMesh&&!h.object.userData.overlay&&h.object.visible),...ray.intersectObjects(props.children,false)]
+  if(wall.some(h=>h.distance<near-1))return -1
+ }
+ return best
+}
+// Returns true if the press takes hold of a handle or of the selected camera itself.
+function camGrab(e){
+ const g=camOn()?gripAt(e):null
+ if(g){
+  const [x,y]=spot(e)
+  if(camTool==='move')return xfBegin('move',{drag:e.pointerId,axis:g.axis,plane:!!g.plane})
+  return xfBegin('turn',{drag:e.pointerId,axis:g.axis,ring:g.ring?g.near(x,y):null})
+ }
+ return camOn()&&camAt(e)===camSel&&xfBegin('move',{drag:e.pointerId})
+}
+function camHover(e){
+ if(!cams.length||xf||e.pointerType==='touch')return
+ const g=camOn()?gripAt(e):null,id=g?g.id:'',on=!!g||camAt(e)>=0
+ c.style.cursor=on?'pointer':tool==='zoom'?'zoom-in':tool==='pan'?'move':''
+ if(id!==gripOver){gripOver=id;sceneDirty=true}
+}
+// The panel, the tools and the menu.
+function camSet(i,x){const c=cams[camSel];if(!c||!Number.isFinite(x))return;const v=camValues(c);v[i]=x;camPut(c,v)}
+const camInputs={camX:[0,.02],camY:[1,.02],camZ:[2,.02],camRX:[3,.4],camRY:[4,.4],camRZ:[5,.4],camSX:['x',.003],camSY:['y',.003]}
+function camInput(id,x){
+ const c=cams[camSel],i=camInputs[id][0];if(!c||!Number.isFinite(x))return
+ if(i==='x'||i==='y'){c.shift[+(i==='y')]=round(cl(x,-2,2)*1e3)/1e3;camChanged(c)}
+ else camSet(i,x)
+}
+for(const id in camInputs){
+ $(id).onchange=e=>{const c=cams[camSel];if(c&&e.target.value!==''){record();camInput(id,+e.target.value)}e.target.blur();display()}
+ // Drag the letter sideways to change the number, as in Blender.
+ const grip=document.querySelector('[data-scrub='+id+']');let from=null
+ grip.title='Drag sideways to change';grip.onclick=e=>e.preventDefault()
+ grip.onpointerdown=e=>{if($(id).disabled||!camOn())return;e.preventDefault();document.activeElement?.blur?.();grip.setPointerCapture(e.pointerId);from={x:e.clientX,v:+$(id).value||0,done:false}}
+ grip.onpointermove=e=>{if(!from)return;const d=e.clientX-from.x;if(!from.done){if(abs(d)<3)return;record();from.done=true}camInput(id,from.v+d*camInputs[id][1]*(e.shiftKey?.1:1));camShown=''}
+ grip.onlostpointercapture=()=>{if(from?.done)display();from=null}
+}
+let camSlide=false
+for(const id of ['camLens','camDim'])$(id).onpointerdown=()=>{camSlide=true;record()}
+for(const ev of ['pointerup','pointercancel','blur'])window.addEventListener(ev,()=>camSlide=false,true)
+$('camLens').oninput=e=>{if(!camSlide)record();camSet(6,round(60*100**(e.target.value/100))/10);display()}
+$('camLens').onchange=$('camDim').onchange=e=>e.target.blur()
+$('camDim').oninput=e=>{if(!camSlide)record();camLook.dim=e.target.value/100;sceneDirty=true}
+$('camMM').onchange=e=>{if(+e.target.value>0){record();camSet(6,+e.target.value)}e.target.blur();display()}
+$('camAngle').onchange=e=>{const a=+e.target.value;if(a>0&&a<175){record();camSet(6,SENSOR/2/Math.tan(a/2*rad))}e.target.blur();display()}
+$('camName').onchange=e=>{const c=cams[camSel],n=e.target.value.trim().replace(/\s+/g,' ').slice(0,24);if(c&&n&&n!==c.name){record();const old=c.name;c.name='';c.name=camName2(n)||old}e.target.blur();camList();refresh()}
+const camName2=n=>cams.some(c=>c.name===n)?camName(n):n
+$('camName').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+function camEdit(change){const c=cams[camSel];if(!c)return;record();change(c);camChanged(c);camPanel();display()}
+$('camTrack').onclick=()=>camEdit(c=>{camRebase(c,()=>{c.track=!c.track});if(c.track&&camTool==='turn')camTool='move'})
+$('camFollow').onchange=e=>{const v=+e.target.value;camEdit(c=>camRebase(c,()=>{c.follow=v}))}
+$('camEase').onchange=e=>{const v=e.target.value;camEdit(c=>{c.ease=v})}
+$('camRatio').onchange=e=>{const v=+e.target.value;camEdit(()=>{camLook.ratio=v;camZoom=1;camPan=[0,0]})}
+$('camThirds').onclick=()=>camEdit(()=>{camLook.thirds=!camLook.thirds})
+$('camDof').onclick=()=>camEdit(c=>{c.dof=!c.dof})
+$('camStop').onchange=e=>{const v=+e.target.value;e.target.blur();if(v>0)camEdit(c=>{c.stop=cl(v,.5,32)})}
+$('camFocus').onchange=e=>{const v=+e.target.value||0;e.target.blur();camEdit(c=>{c.focus=cl(v,0,500)})}
+$('camAutoBtn').onclick=()=>{camAuto=!camAuto;camPanel()}
+$('camEye').onclick=()=>camHide(camSel)
+$('camKeyBtn').onclick=()=>camKey();$('camUnkey').onclick=()=>camUnkey()
+$('camThrough').onclick=()=>{if(camView&&camMain===camSel)camThrough(false);else{camMain=camSel;camThrough(true)}refresh()}
+$('camAlignBtn').onclick=camAlign
+$('camDup').onclick=()=>{if(camDuplicate())toast('Camera copied · It stands in the same place, so move it')}
+$('camDel').onclick=()=>camRemove()
+$('camToggle').onclick=()=>{camEnter();refresh()}
+function camLockSet(){camLock=!camLock;camPanel();if(camLock&&!camView)toast('Look through a camera, then drag, pan or scroll to move it')}
+$('camLockTool').onclick=$('camLockBtn').onclick=camLockSet
+$('camMove').onclick=()=>{camTool='move';gripOver='';camPanel();sceneDirty=true}
+$('camTurn').onclick=()=>{if(cams[camSel]?.track){toast('Track car is aiming this camera. Turn it off to rotate it by hand.');return}camTool='turn';gripOver='';camPanel();sceneDirty=true}
+$('camBtn').onclick=camMenu
+// Depth of field, seen through a camera that has it switched on. Each point is averaged over the disc that the lens would spread it
+// into, worked out from the f-stop, the focal length and the distance in focus. The gas has no depth of its own to blur by, so it
+// takes the blur of the car, which it surrounds.
+const lensRT=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false,type:hdr}))
+const lensU={src:{value:null},depthTex:{value:null},px:{value:new T.Vector2},camNF:{value:new T.Vector2},focus:{value:5},blur:{value:0},reach:{value:1},even:{value:-1}}
+const lensMat=new T.ShaderMaterial({uniforms:lensU,depthTest:false,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,transparent:true,
+ vertexShader:'varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`varying vec2 st;uniform sampler2D src;uniform highp sampler2D depthTex;uniform vec2 px,camNF;uniform float focus,blur,reach,even;
+ float far1(vec2 u){float z=texture2D(depthTex,u).r;return camNF.x*camNF.y/(camNF.y-(camNF.y-camNF.x)*z);}
+ float spread(float d){return min(reach,blur*abs(d-focus)/d);}
+ void main(){
+  vec4 sum=texture2D(src,st);float n=1.,d0=far1(st),c0=spread(d0),R=even>=0.?even:reach,turn=6.2832*fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+  if(R>.4)for(int i=0;i<72;i++){
+   float k=(float(i)+.6)/72.,a=turn+float(i)*2.399963,q=sqrt(k)*R;
+   vec2 u=st+vec2(cos(a),sin(a))*q*px;vec4 s=texture2D(src,u);
+   if(even>=0.){sum+=s;n+=1.;continue;}
+   // What lies behind this point must not smear over it further than its own blur.
+   float d=far1(u),c=spread(d);if(d>d0)c=min(c,c0*2.);
+   sum+=mix(sum/n,s,smoothstep(q-.7,q+.7,c));n+=1.;
+  }
+  gl_FragColor=sum/n;
+  if(even<0.)gl_FragColor.a=1.;
+ }`})
+function lensBlur(q,w,h){
+ const c=cams[camMain],o=camPose(c,q),B=camBox(),ahead=new V(0,0,-1).applyQuaternion(o.rot),toCar=q.pos.clone().sub(o.p).dot(ahead)
+ const focus=max(.1,c.focus||(toCar>.3?toCar:q.pos.distanceTo(o.p))),f=o.lens,k=.5*f*f/(c.stop*max(1,focus*1000-f))/SENSOR*max(B.w,B.h)*w/B.W,most=.03*h
+ const show=gasLayer.visible,auto=r.autoClear;gasLayer.visible=false
+ solidDepth(new T.Vector2(w,h));r.setRenderTarget(colorRT);r.render(scene,camera);gasLayer.visible=show
+ for(const t of lensRT)t.setSize(w,h)
+ const pass=(from,to,even)=>{lensU.src.value=from.texture;lensU.even.value=even;const m=postquad.material;postquad.material=lensMat;r.setRenderTarget(to);r.render(quadScene,orth);postquad.material=m}
+ lensU.depthTex.value=solidPass.depthTexture;lensU.px.value.set(1/w,1/h);lensU.camNF.value.set(camera.near,camera.far);lensU.focus.value=focus;lensU.blur.value=k
+ lensU.reach.value=min(most,k*max(1,abs(focus/max(.2,toCar-2.4)-1)))
+ r.autoClear=false;r.setClearColor(0,0);r.setRenderTarget(lensRT[0]);r.clear();pass(colorRT,lensRT[0],-1)
+ if(show){
+  const even=toCar>.3?min(most,k*abs(toCar-focus)/toCar):0
+  if(even<.6){r.setRenderTarget(lensRT[0]);r.render(gasLayer,camera)}
+  else{r.setRenderTarget(lensRT[1]);r.clear();r.render(gasLayer,camera);pass(lensRT[1],lensRT[0],even)}
+ }
+ r.autoClear=auto;return lensRT[0]
+}
+// My sequences: named copies of the whole project (keys, obstacles, cameras, tanks, charge and scene), kept in this browser.
 const MINE='roadster-sequences'
 function mine(){try{const a=JSON.parse(store.get(MINE)||'[]');return Array.isArray(a)?a.filter(s=>s&&typeof s.name==='string'&&s.data):[]}catch{return []}}
 function keepMine(list){try{localStorage.setItem(MINE,JSON.stringify(list));return true}catch{toast('Could not save: this browser has no room left for sequences');return false}}
@@ -5204,7 +6023,7 @@ function listMine(){
   const d=s.data,row=document.createElement('div');row.className='seqRow'+(sequence==='my:'+s.name?' sel':'')
   const n=Array.isArray(d.objects)?d.objects.length:0,len=Number.isInteger(d.end)?(d.end/FPS).toFixed(1)+' s':''
   const info=document.createElement('div'),name=document.createElement('b'),sub=document.createElement('span')
-  name.textContent=s.name;sub.className='pale';sub.textContent=[savedOn(s.saved),len,n?n+(n>1?' obstacles':' obstacle'):''].filter(Boolean).join(' · ')
+  name.textContent=s.name;sub.className='pale';sub.textContent=[savedOn(s.saved),len,n?n+(n>1?' obstacles':' obstacle'):'',d.cams?.length?d.cams.length+(d.cams.length>1?' cameras':' camera'):''].filter(Boolean).join(' · ')
   info.append(name,sub)
   const load=document.createElement('button'),drop=document.createElement('button')
   load.className='btn';load.textContent='Load';load.onclick=()=>{$('seqDialog').close();loadMine(s.name)}
@@ -5234,7 +6053,7 @@ function loadMine(name){
  const s=mine().find(s=>s.name===name)
  if(!s){listMine();return}
  const before=snap()
- setManual(false);pause()
+ setManual(false);pause();camSel=-1;camView=false
  try{restore(s.data)}catch{toast('That saved sequence could not be read');listMine();return}
  undoStack.push(before);redoStack=[]
  sequence='my:'+name;reset();refresh();listMine();toast('Loaded “'+name+'”')
@@ -5244,6 +6063,7 @@ $('seqClose').onclick=()=>$('seqDialog').close()
 $('seqDialog').addEventListener('close',()=>$('seqName').blur())
 // Timeline view and units.
 function hints(){
+ if(camOn()&&!manual){$('tip').textContent='G move  ·  R rotate  ·  I set key  ·  L look through';$('tip2').textContent='Shift D duplicate  ·  Del remove';return}
  $('tip').textContent=manual?'Hold J to fire the selected jets':barsView?'Double-click a track to add a bar':'Double-click track to add a key'
  $('tip2').textContent=barsView?'Drag a bar to move it, an end to trim it':'Drag diamond to retime'
 }
@@ -5270,5 +6090,5 @@ function syncUnits(){
 $('units').onchange=e=>{units=e.target.value==='s'?'s':'f';store.set('roadster-units',units);syncUnits()}
 $('barStart').onchange=e=>{if(e.target.value!=='')setBars('start',toFrames(+e.target.value,true));e.target.blur();updateLabels()}
 $('barLen').onchange=e=>{if(e.target.value!=='')setBars('length',toFrames(+e.target.value,false));e.target.blur();updateLabels()}
-installCourse();preset('demo');listMine();syncUnits();setView(barsView);setPlume(plumeStyle);refresh();resize();requestAnimationFrame(frame)
+installCourse();preset('demo');listMine();camList();syncUnits();setView(barsView);setPlume(plumeStyle);refresh();resize();requestAnimationFrame(frame)
 </script></body></html>
